@@ -388,6 +388,10 @@ button.pri:active,.btn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 #
 body:has(#qz) #fab,body.authing #fab{display:none}
 @media (max-width:899px){#fab{bottom:104px;right:14px;width:56px;height:56px}#fabp{bottom:170px;right:14px}}
 @media (max-width:899px){.pgrid{grid-template-columns:1fr 1fr!important;gap:10px}.pc{min-height:104px;padding-right:12px}.pc span{max-width:100%;font-size:.8rem}.pc small{font-size:.98rem}.pc i{width:46px;height:46px;right:8px;bottom:8px}}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.82rem;font-weight:700;margin:2px 0}.or::before,.or::after{content:"";flex:1;border-top:1.5px solid var(--line)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px 14px;border-radius:14px;border:2px solid var(--fg);background:var(--card);color:var(--fg);font:inherit;font-weight:800;box-shadow:0 3px 0 var(--fg);cursor:pointer}
+.gbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--fg)}.gbtn:disabled{opacity:.6}
+.gg{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#4285f4;border:1.5px solid var(--line);font-family:var(--body);font-weight:900;font-size:.9rem}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <main id="app"><p class="muted">Đang tải bài học…</p></main>
@@ -609,7 +613,8 @@ if(m==="up"){h+='<label>Nhập lại mật khẩu<input id="ap2" type="password"
 var hasOld=false;try{hasOld=!!(localStorage.getItem("hsk2-progress-v1")||localStorage.getItem("hsk-extra-v1"))}catch(e){}
 if(hasOld)h+='<label class="chk"><input id="amig" type="checkbox" checked> Mang tiến độ học đang có trên thiết bị này vào tài khoản mới</label>'}
 h+='<p class="amsg" id="amsg" role="alert">'+(msg||"")+'</p><button class="pri" type="submit" id="asub">'+(m==="up"?"Tạo tài khoản":"Đăng nhập")+'</button></form>';
-h+='<p class="note">Tài khoản được lưu ngay trên thiết bị này, không gửi lên máy chủ nào. Mật khẩu được băm trước khi lưu và không thể khôi phục: nếu quên, bạn phải tạo tài khoản mới. Đừng dùng mật khẩu quan trọng của bạn ở đây. Muốn học trên máy khác, dùng Xuất tiến độ trong phần cài đặt.</p>';
+if(hzCanGoogle())h+='<div class="or"><span>hoặc</span></div><button type="button" class="gbtn" id="agoog"><b class="gg">G</b> Tiếp tục với Google</button><p class="note">Đăng nhập Google: tiến độ được lưu qua Firebase của Google và đồng bộ giữa các thiết bị. Mình chỉ lưu tên hiển thị và tiến độ học, không lưu mật khẩu.</p>';
+h+='<p class="note">Tài khoản tên đăng nhập được lưu ngay trên thiết bị này, không gửi lên máy chủ nào. Mật khẩu được băm trước khi lưu và không thể khôi phục: nếu quên, bạn phải tạo tài khoản mới. Đừng dùng mật khẩu quan trọng của bạn ở đây. Muốn học trên máy khác mà không dùng Google, dùng Xuất tiến độ trong phần cài đặt.</p>';
 if(m==="in"&&Object.keys(accList()).length)h+='<p class="note">Tài khoản trên thiết bị này: '+Object.keys(accList()).map(function(u){return '<a href="#" class="apick" data-u="'+esc(u)+'">'+esc(u)+'</a>'}).join(", ")+'</p>';
 return h+'</div>'}
 function showAuth(msg){var el=document.getElementById("auth");if(!el){el=document.createElement("div");el.id="auth";document.body.appendChild(el)}
@@ -617,6 +622,7 @@ el.innerHTML=authView(msg);document.body.classList.add("authing");
 el.onclick=function(e){var t=e.target.closest?e.target:null;if(!t)return;var a=t.closest("[data-m]");if(a){e.preventDefault();AUTH.mode=a.getAttribute("data-m");showAuth();return}
 var b=t.closest(".avb");if(b){AUTH.av=+b.getAttribute("data-av");[].forEach.call(el.querySelectorAll(".avb"),function(x){x.setAttribute("aria-pressed",x===b)});el.querySelector(".ahero").firstChild.outerHTML=cat("cheer",116,AUTH.av);return}
 var p=t.closest(".apick");if(p){e.preventDefault();document.getElementById("au").value=p.getAttribute("data-u");document.getElementById("ap").focus();return}
+if(t.closest("#agoog")){googleLogin();return}
 if(t.closest("#aeye")){var i=document.getElementById("ap");i.type=i.type==="password"?"text":"password"}};
 document.getElementById("af").onsubmit=function(e){e.preventDefault();authSubmit()};setTimeout(function(){var u=document.getElementById("au");if(u)u.focus()},50)}
 function authMsg(t){var m=document.getElementById("amsg");if(m)m.textContent=t}
@@ -630,15 +636,62 @@ try{localStorage.setItem(SES_KEY,u)}catch(e){}location.hash="";location.reload()
 else{if(Date.now()<AUTH.until){authMsg("Bạn nhập sai nhiều lần. Thử lại sau "+Math.ceil((AUTH.until-Date.now())/1000)+" giây.");return}
 var r=all[u];if(!r){AUTH.fails++;authMsg("Không có tài khoản này trên thiết bị. Hãy kiểm tra tên hoặc tạo tài khoản mới.");return}
 document.getElementById("asub").disabled=true;hashPw(pw,r.salt).then(function(h){if(h===r.hash){try{localStorage.setItem(SES_KEY,u)}catch(e){}location.hash="";location.reload()}else{AUTH.fails++;if(AUTH.fails>=5){AUTH.until=Date.now()+30000;AUTH.fails=0}showAuth("Mật khẩu chưa đúng.");document.getElementById("au").value=u}})}}
-function logout(){try{localStorage.removeItem(SES_KEY)}catch(e){}location.hash="";location.reload()}
+function logout(){var u=accUser();function fin(){try{localStorage.removeItem(SES_KEY);sessionStorage.removeItem("hz-pulled")}catch(e){}location.hash="";location.reload()}
+if(!isG(u)){fin();return}
+var go=isDirty(u)&&CL.state!=="relogin"&&CL.state!=="off"?Promise.race([cloudPush(u).catch(function(){}),new Promise(function(r){setTimeout(r,2500)})]):Promise.resolve();
+go.then(function(){return hzReady(1500)}).then(function(H){return H?H.signOut().catch(function(){}):null}).then(fin,fin)}
 function exportData(){var u=accUser(),o={app:"meo-hanyu",v:1,user:u,at:new Date().toISOString(),extra:ST,lessons:S.lessons},b=new Blob([JSON.stringify(o)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tien-do-hanyu-"+u+".json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 function importData(file){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!=="meo-hanyu"||!o.extra)throw 0;var u=accUser();localStorage.setItem("hsk-extra-v1:"+u,JSON.stringify(o.extra));localStorage.setItem("hsk2-progress-v1:"+u,JSON.stringify(merge(S.lessons,o.lessons||{})));toast("Đã nhập tiến độ, đang tải lại");setTimeout(function(){location.reload()},700)}catch(e){toast("Tệp không đúng định dạng tiến độ của Mèo Hanyu")}};r.readAsText(file)}
-function deleteAccount(pw){var u=accUser(),all=accList(),rec=all[u];return hashPw(pw,rec.salt).then(function(h){if(h!==rec.hash)return false;delete all[u];accSave(all);try{localStorage.removeItem("hsk2-progress-v1:"+u);localStorage.removeItem("hsk-extra-v1:"+u);localStorage.removeItem(SES_KEY)}catch(e){}return true})}
+function deleteGoogleAccount(){var u=accUser(),all=accList();function clean(){delete all[u];accSave(all);["hsk2-progress-v1:","hsk-extra-v1:","hz-snap:"].forEach(function(k){lsDel(k+u)});lsDel(SES_KEY);try{sessionStorage.removeItem("hz-pulled")}catch(e){}}
+return hzReady(6000).then(function(H){if(!H)throw {code:"nosdk"};return H.ready(gUid(u)).then(function(ok){if(!ok)throw {code:"Cần đăng nhập Google lại (bấm Đồng bộ ngay) trước khi xóa"};return H.del(gUid(u))}).then(function(){return H.signOut().catch(function(){})})}).then(function(){clean();return true})}
+function deleteAccount(pw){var u=accUser(),all=accList(),rec=all[u];if(isG(u))return Promise.resolve(String(pw||"").trim().toUpperCase()==="XOA"?deleteGoogleAccount().catch(function(e){return "err:"+gErr(e)}):false);return hashPw(pw,rec.salt).then(function(h){if(h!==rec.hash)return false;delete all[u];accSave(all);try{localStorage.removeItem("hsk2-progress-v1:"+u);localStorage.removeItem("hsk-extra-v1:"+u);localStorage.removeItem(SES_KEY)}catch(e){}return true})}
 function settingsModal(){var old=document.getElementById("modal");if(old)old.remove();var i=accInfo()||{},m=document.createElement("div");m.id="modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Cài đặt");
-m.innerHTML='<div class="mbox"><button class="x" id="mx" aria-label="Đóng">'+ic("x")+'</button><div class="row" style="justify-content:flex-start;gap:12px">'+cat("happy",64,i.av)+'<div><h2 style="margin:0">'+esc(i.name||accUser())+'</h2><small class="muted">@'+esc(accUser())+'</small></div></div><div class="slist"><button id="sTheme">'+ic("moon")+' Đổi giao diện sáng / tối</button><button id="sExp">'+ic("download")+' Xuất tiến độ ra tệp</button><label class="btn" for="sImp">'+ic("upload")+' Nhập tiến độ từ tệp</label><input id="sImp" type="file" accept="application/json,.json" hidden><button id="sOut">'+ic("logout")+' Đăng xuất</button></div><details class="danger"><summary>Xóa tài khoản trên thiết bị này</summary><p class="muted">Xóa toàn bộ tiến độ của tài khoản này khỏi thiết bị. Nhập mật khẩu để xác nhận.</p><input id="sDp" type="password" autocomplete="current-password" placeholder="Mật khẩu"><button id="sDel" class="bad">Xóa vĩnh viễn</button><p class="amsg" id="sMsg" role="alert"></p></details></div>';
+m.innerHTML='<div class="mbox"><button class="x" id="mx" aria-label="Đóng">'+ic("x")+'</button><div class="row" style="justify-content:flex-start;gap:12px">'+cat("happy",64,i.av)+'<div><h2 style="margin:0">'+esc(i.name||accUser())+'</h2><small class="muted">'+(isG(accUser())?"Tài khoản Google":"@"+esc(accUser()))+'</small></div></div>'+(isG(accUser())?'<p class="muted" id="cst" role="status" style="margin:10px 0 0">'+cloudText()+'</p><button id="sSync" class="btn" style="margin-top:6px">'+ic("refresh")+' Đồng bộ ngay</button>':'')+'<div class="slist"><button id="sTheme">'+ic("moon")+' Đổi giao diện sáng / tối</button><button id="sExp">'+ic("download")+' Xuất tiến độ ra tệp</button><label class="btn" for="sImp">'+ic("upload")+' Nhập tiến độ từ tệp</label><input id="sImp" type="file" accept="application/json,.json" hidden><button id="sOut">'+ic("logout")+' Đăng xuất</button></div><details class="danger"><summary>'+(isG(accUser())?"Xóa tài khoản và dữ liệu đám mây":"Xóa tài khoản trên thiết bị này")+'</summary><p class="muted">'+(isG(accUser())?"Xóa tiến độ khỏi đám mây và khỏi thiết bị này. Gõ XOA để xác nhận.":"Xóa toàn bộ tiến độ của tài khoản này khỏi thiết bị. Nhập mật khẩu để xác nhận.")+'</p><input id="sDp" type="'+(isG(accUser())?"text":"password")+'" autocomplete="off" placeholder="'+(isG(accUser())?"Gõ XOA":"Mật khẩu")+'"><button id="sDel" class="bad">Xóa vĩnh viễn</button><p class="amsg" id="sMsg" role="alert"></p></details></div>';
 document.body.appendChild(m);function close(){m.remove();document.removeEventListener("keydown",k)}function k(e){if(e.key==="Escape")close()}document.addEventListener("keydown",k);
-m.addEventListener("click",function(e){var t=e.target;if(t===m||t.closest("#mx"))close();else if(t.closest("#sTheme")){ST.ui.theme=ST.ui.theme==="dark"?"light":"dark";saveExtra();applyTheme()}else if(t.closest("#sExp"))exportData();else if(t.closest("#sOut"))logout();else if(t.closest("#sDel")){var pw=document.getElementById("sDp").value;deleteAccount(pw).then(function(ok){if(ok){location.hash="";location.reload()}else document.getElementById("sMsg").textContent="Mật khẩu chưa đúng."})}});
+m.addEventListener("click",function(e){var t=e.target;if(t===m||t.closest("#mx"))close();else if(t.closest("#sTheme")){ST.ui.theme=ST.ui.theme==="dark"?"light":"dark";saveExtra();applyTheme()}else if(t.closest("#sExp"))exportData();else if(t.closest("#sOut"))logout();else if(t.closest("#sDel")){var pw=document.getElementById("sDp").value;deleteAccount(pw).then(function(ok){if(ok===true){location.hash="";location.reload()}else document.getElementById("sMsg").textContent=typeof ok==="string"?ok.slice(4):isG(accUser())?"Hãy gõ đúng chữ XOA.":"Mật khẩu chưa đúng."})}else if(t.closest("#sSync")){cloudBoot(true)}});
 document.getElementById("sImp").addEventListener("change",function(){if(this.files[0])importData(this.files[0])});document.getElementById("mx").focus()}
+
+/* ===== Đăng nhập Google + đồng bộ tiến độ qua Firebase (chỉ chạy trên web public) =====
+   Tài khoản Google có khóa nội bộ "g_<uid>". Tiến độ vẫn lưu cục bộ, rồi đẩy lên Firestore (users/<uid>). */
+var HZ_HOST=/^(cusuhaotihon\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
+var CL={state:"",at:0,busy:false,timer:0,pulled:false};
+function hzReady(ms){return new Promise(function(res){var t0=Date.now();(function w(){if(window.HZC)return res(window.HZC);if(Date.now()-t0>(ms||8000))return res(null);setTimeout(w,150)})()})}
+function hzCanGoogle(){return !!window.HZC||HZ_HOST}
+function isG(u){return /^g_/.test(u||"")}
+function gUid(u){return u.slice(2)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function snapOf(u){return (lsGet("hsk2-progress-v1:"+u)||"")+"\u0001"+(lsGet("hsk-extra-v1:"+u)||"")}
+function xpOf(u){try{return (JSON.parse(lsGet("hsk-extra-v1:"+u)||"{}").xp)||0}catch(e){return 0}}
+function snapMark(u){lsSet("hz-snap:"+u,weakHash(snapOf(u)))}
+function isDirty(u){return weakHash(snapOf(u))!==lsGet("hz-snap:"+u)}
+function cloudStat(s){CL.state=s;CL.at=Date.now();var el=document.getElementById("cst");if(el)el.textContent=cloudText()}
+function cloudText(){var t={ok:"Đã đồng bộ lúc "+new Date(CL.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}),sync:"Đang đồng bộ…",off:"Chưa tải được dịch vụ Google. Kiểm tra mạng rồi bấm Đồng bộ ngay.",relogin:"Cần đăng nhập Google lại để đồng bộ. Bấm Đồng bộ ngay.",err:"Đồng bộ chưa được. Dữ liệu vẫn được giữ trên máy, thử lại sau."};return t[CL.state]||""}
+function gErr(e){var c=(e&&(e.code||e.message))||"";c=String(c);
+if(c.indexOf("popup-closed")>=0||c.indexOf("cancelled-popup")>=0)return "Bạn đã đóng cửa sổ đăng nhập Google.";
+if(c.indexOf("popup-blocked")>=0)return "Trình duyệt đang chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên cho trang này rồi thử lại.";
+if(c.indexOf("unauthorized-domain")>=0)return "Tên miền này chưa được phép đăng nhập Google.";
+if(c.indexOf("network")>=0)return "Mất kết nối mạng. Thử lại nhé.";
+if(c.indexOf("nosdk")>=0)return "Không tải được dịch vụ đăng nhập Google. Hãy kiểm tra mạng, hoặc mở bản web public.";
+return "Đăng nhập Google chưa được ("+c.slice(0,60)+")."}
+function cloudPush(u){var uid=gUid(u);if(CL.busy)return Promise.resolve();CL.busy=true;
+return hzReady(4000).then(function(H){if(!H)throw {code:"nosdk"};var p=lsGet("hsk2-progress-v1:"+u)||"",x=lsGet("hsk-extra-v1:"+u)||"";var i=accInfo()||{};
+return H.set(uid,{p:p,x:x,s:xpOf(u),t:Date.now(),n:i.name||""})}).then(function(){snapMark(u);cloudStat("ok");CL.busy=false},function(e){CL.busy=false;cloudStat("err");throw e})}
+function cloudApply(u,d){if(d.p)lsSet("hsk2-progress-v1:"+u,d.p);if(d.x)lsSet("hsk-extra-v1:"+u,d.x);snapMark(u)}
+function googleLogin(){var mig=document.getElementById("amig"),doMig=mig&&mig.checked,btn=document.getElementById("agoog"),H=null;authMsg("");if(btn)btn.disabled=true;
+hzReady(9000).then(function(h){if(!h)throw {code:"nosdk"};H=h;return H.signIn()}).then(function(gu){var u="g_"+gu.uid,all=accList(),isNew=!all[u];
+return H.get(gu.uid).then(function(d){var P="hsk2-progress-v1:",X="hsk-extra-v1:";
+if(d&&(d.p||d.x)){if((!lsGet(P+u)&&!lsGet(X+u))||(d.s||0)>xpOf(u)){if(d.p)lsSet(P+u,d.p);if(d.x)lsSet(X+u,d.x)}}
+else if(isNew&&doMig){var a=lsGet("hsk2-progress-v1"),b=lsGet("hsk-extra-v1");if(a)lsSet(P+u,a);if(b)lsSet(X+u,b)}
+all[u]={g:1,name:(gu.name||"Bạn").slice(0,24),av:isNew?AUTH.av:all[u].av,created:isNew?Date.now():all[u].created};accSave(all);
+if(d&&(d.p||d.x))snapMark(u);lsSet(SES_KEY,u);location.hash="";location.reload()})}).catch(function(e){if(btn)btn.disabled=false;authMsg(gErr(e))})}
+function cloudBoot(force){var u=accUser();if(!isG(u))return Promise.resolve();var uid=gUid(u),H=null;cloudStat("sync");
+return hzReady(force?9000:10000).then(function(h){if(!h){cloudStat("off");return null}H=h;return H.ready(uid)}).then(function(ok){if(H===null)return null;
+if(!ok){if(!force){cloudStat("relogin");return null}return H.signIn().then(function(gu){if(gu.uid!==uid)throw {code:"Tài khoản Google khác với tài khoản đang dùng"};return true})}return true}).then(function(go){if(!go)return;
+return H.get(uid).then(function(d){var lx=xpOf(u),empty=!lsGet("hsk-extra-v1:"+u)&&!lsGet("hsk2-progress-v1:"+u);
+if(d&&((d.s||0)>lx||empty)&&(d.p||d.x)&&!sessionStorage.getItem("hz-pulled")){cloudApply(u,d);try{sessionStorage.setItem("hz-pulled","1")}catch(e){}toast("Đã cập nhật tiến độ từ đám mây");setTimeout(function(){location.reload()},600);return}
+if(!d||isDirty(u)||(d.s||0)<lx)return cloudPush(u);cloudStat("ok")}).then(function(){if(!CL.timer){CL.timer=setInterval(function(){var uu=accUser();if(isG(uu)&&!document.hidden&&CL.state==="ok"&&isDirty(uu))cloudPush(uu).catch(function(){})},20000);document.addEventListener("visibilitychange",function(){var uu=accUser();if(document.hidden&&isG(uu)&&CL.state==="ok"&&isDirty(uu))cloudPush(uu).catch(function(){})})}})}).catch(function(e){cloudStat(force?"relogin":"err");if(force)toast(gErr(e))})}
 
 /* ===== Khung app: thanh trên, thanh tab dưới, Học (Từ vựng / Bài học / Ngữ pháp), Từ điển, Hồ sơ ===== */
 var PAL=["#1d6fe5","#2a9d8f","#e2703a","#b5483a","#6a4c93","#3d5a80","#c28a1e"];
@@ -1137,10 +1190,26 @@ var rw=document.getElementById("rw");if(rw)rw.addEventListener("click",function(
 document.getElementById("rs").addEventListener("click",function(){TH.retry=false;thStart(null)});window.scrollTo(0,0)}
 
 window.addEventListener("hashchange",route);
-if(!accUser()){showAuth()}else{loadLocal();loadExtra();bootExtra();initShell();route()}
+if(!accUser()){showAuth()}else{loadLocal();loadExtra();bootExtra();initShell();route();cloudBoot()}
 (!accUser()&&window.claude&&claude.use?claude.use("db"):Promise.resolve(null)).then(function(d){if(!d)return;db=d;ref=d.doc("progress/main");
 return ref.get().then(function(s){if(s.exists&&s.data()&&s.data().lessons)S.lessons=merge(S.lessons,s.data().lessons);saveLocal();ref.set({lessons:S.lessons}).catch(function(){});route()})}).catch(function(){ref=null;setStatus("Lưu trên thiết bị này")});
 })();
 </script>
 
+<script type="module">
+/* Firebase (cấu hình web công khai của dự án meo-hanyu; quyền truy cập do Firestore Rules và Authentication quyết định). Nếu tải không được, web vẫn chạy với tài khoản cục bộ. */
+(async function(){try{
+var B="https://www.gstatic.com/firebasejs/10.14.1/";
+var A=await import(B+"firebase-app.js"),AU=await import(B+"firebase-auth.js"),FS=await import(B+"firebase-firestore.js");
+var app=A.initializeApp({apiKey:"AIzaSyBYJrrxS3ODaFkwyxIEKrJERrcGIjTJRj0",authDomain:"meo-hanyu.firebaseapp.com",projectId:"meo-hanyu",storageBucket:"meo-hanyu.firebasestorage.app",messagingSenderId:"864447264581",appId:"1:864447264581:web:b5d9522807eb4f1f2ff02c"});
+var auth=AU.getAuth(app),db=FS.getFirestore(app),prov=new AU.GoogleAuthProvider();prov.setCustomParameters({prompt:"select_account"});
+window.HZC={
+signIn:function(){return AU.signInWithPopup(auth,prov).then(function(r){return{uid:r.user.uid,name:r.user.displayName||""}})},
+ready:function(uid){return auth.authStateReady().then(function(){return !!auth.currentUser&&auth.currentUser.uid===uid})},
+get:function(uid){return FS.getDoc(FS.doc(db,"users",uid)).then(function(s){return s.exists()?s.data():null})},
+set:function(uid,d){return FS.setDoc(FS.doc(db,"users",uid),d)},
+del:function(uid){return FS.deleteDoc(FS.doc(db,"users",uid))},
+signOut:function(){return AU.signOut(auth)}};
+}catch(e){window.HZC_ERR=String(e&&e.message||e)}})();
+</script>
 </body></html>
