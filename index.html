@@ -414,6 +414,26 @@ body:has(#qz) #fab,body.authing #fab{display:none}
 .mb .btn-or{margin-top:8px;padding:8px 16px;font-size:.95rem}.mgot{display:inline-block;margin-top:6px;color:var(--ok);font-weight:800;font-size:.9rem}
 body.inb #fab,body.inb #fabp{display:none}
 .mb small{display:block}.mgot{display:block}.mb .btn-or{display:inline-flex}
+
+/* ===== Sửa giao diện điện thoại ===== */
+.zh,.gcard summary b,.q .zh,.qz .zh{font-family:Nunito,"Noto Serif SC","Noto Sans SC",sans-serif}
+.pi{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--soft);color:var(--fg);text-decoration:none}
+.pi .tx .bar{margin-top:6px}
+@media (max-width:899px){
+#fab{display:none!important}
+#fabp{top:70px!important;bottom:auto!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;z-index:45}
+#bar .brand .cat{cursor:pointer;transition:transform .15s}#bar .brand .cat:active{transform:scale(.9)}
+#mainwrap main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+#tabbar{bottom:calc(10px + env(safe-area-inset-bottom))}
+#bar{position:sticky;top:0;z-index:40;background:var(--bg);padding-top:max(8px,env(safe-area-inset-top))}
+.ahero{flex-wrap:wrap}.ahero p{font-size:.95rem}
+}
+@media (max-width:420px){
+#mainwrap main{padding-left:12px;padding-right:12px}
+h1{font-size:1.45rem}
+.tabs{gap:6px}.tabs a,.tabs button{padding:8px 6px;font-size:.88rem}
+.seg{flex-wrap:wrap}
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <main id="app"><p class="muted">Đang tải bài học…</p></main>
@@ -802,6 +822,7 @@ var nav=document.createElement("nav");nav.id="tabbar";nav.setAttribute("aria-lab
 nav.innerHTML=[["home","#","home","Trang chủ"],["lotrinh","#lotrinh","road","Lộ trình"],["hoc","#hoc","book","Học"],["luyen","#luyen","target","Luyện"],["on","#on","cards","Ôn từ"],["hoso","#hoso","diary","Nhật ký"]].map(function(t){return '<a href="'+t[1]+'" data-k="'+t[0]+'"><i aria-hidden="true">'+tile(t[2])+'</i><span>'+t[3]+'</span></a>'}).join("");document.body.appendChild(nav);
 var fab=document.createElement("button");fab.id="fab";fab.type="button";fab.setAttribute("aria-label","Mèo trợ lý");fab.innerHTML=cat("happy",50,(accInfo()||{}).av);document.body.appendChild(fab);
 var fp=document.createElement("div");fp.id="fabp";fp.hidden=true;document.body.appendChild(fp);
+(function(){var bc=bar.querySelector(".brand .cat");if(bc){bc.setAttribute("role","button");bc.setAttribute("aria-label","Mở mèo trợ lý");bc.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fab.click()})}})();
 document.getElementById("menuBtn").addEventListener("click",function(){document.body.classList.toggle("drawer")});scrim.addEventListener("click",function(){document.body.classList.remove("drawer")});
 document.getElementById("sset").addEventListener("click",settingsModal);document.getElementById("suser").addEventListener("click",settingsModal);
 fab.addEventListener("click",function(){if(!fp.hidden){fp.hidden=true;return}var att=!!ST.att[TD()],tip=TIPS[Math.floor(Math.random()*TIPS.length)];
