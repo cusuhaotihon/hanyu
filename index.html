@@ -1438,7 +1438,13 @@ function quizNext(){var z=QZ,it=z.q.shift();if(!it.res&&!it.retry&&z.o.requeue!=
 function quizEnd(){var z=QZ,o=z.o,acc=z.att?Math.round(z.ok/z.att*100):0,x=0;if(o.onEnd)x=o.onEnd(z.c,z.n)||0;
 var pc=z.c/z.n;root.innerHTML='<div class="top"><a href="'+o.back+'">← '+esc(o.backLabel||"Quay lại")+'</a></div><div class="card res">'+cat(pc>=.8?"cheer":pc>=.5?"happy":"sad",92,(accInfo()||{}).av)+'<div class="big">'+z.c+'/'+z.n+' câu đúng ngay lần đầu</div><p>Chính xác '+acc+'% · combo cao nhất ×'+z.best+(x?' · +'+x+' XP':'')+'</p><p>'+(z.c/z.n>=.9?'Thuần thục. Rất tốt.':z.c/z.n>=.8?'Đã nắm. Tốt lắm.':'Luyện thêm một lượt để chắc hơn.')+'</p><div class="seg" style="justify-content:center"><button class="pri" id="qagain">Luyện lượt mới</button><a class="btn" href="'+o.back+'">Xong</a></div></div>';
 document.getElementById("qagain").addEventListener("click",function(){if(o.again)o.again();else location.hash=o.back.replace("#","")});QZ=null;window.scrollTo(0,0)}
-function djScore(a,ref){var tk=function(s){return norm(s).split(/[^a-z0-9]+/).filter(function(x){return x})},A=tk(a),R=tk(ref);if(!R.length)return 0;var used={},hit=0;R.forEach(function(w){for(var i=0;i<A.length;i++)if(!used[i]&&A[i]===w){used[i]=1;hit++;return}});var extra=Math.max(0,A.length-R.length*2);return Math.max(0,hit/R.length-extra*.05)}
+var DJSYN=[["toi","minh","to","em","anh","chi"],["ban","cau","em","anh","chi"],["tot","hay","gioi","on","dep"],["rat","lam","qua","that"],["khong","chang","cha"],["muon","thich"],["di","toi","den"],["nay","day"],["kia","do","ay"],["la","thi"],["cua","thuoc"],["cai","chiec"],["bao","nhieu","may"],["gi","nao"],["o","tai"],["cam","on"],["xin","loi"],["hom","ngay"],["bay","gio","luc","nay"],["nguoi","ai"],["dang","vua"]];
+function djSyn(a,b){if(a===b)return true;for(var i=0;i<DJSYN.length;i++)if(DJSYN[i].indexOf(a)>=0&&DJSYN[i].indexOf(b)>=0)return true;return false}
+function djClean(r){return String(r||"").replace(/\([^)]*\)|\[[^\]]*\]|（[^）]*）/g," ")}
+function djScore1(a,ref){var tk=function(s){return norm(s).split(/[^a-z0-9]+/).filter(function(x){return x})},A=tk(a),R=tk(ref);if(!R.length||!A.length)return 0;var used={},hit=0;
+R.forEach(function(w){for(var i=0;i<A.length;i++)if(!used[i]&&A[i]===w){used[i]=1;hit++;return}for(var j=0;j<A.length;j++)if(!used[j]&&djSyn(A[j],w)){used[j]=1;hit+=.85;return}});
+var extra=Math.max(0,A.length-R.length*2);return Math.max(0,Math.min(1,hit/R.length-extra*.05))}
+function djScore(a,ref){var c=djClean(ref),alts=c.split(/\s*(?:[\/;|]|\bhoặc\b)\s*/).filter(function(x){return norm(x)});if(!alts.length)alts=[ref];var best=0;alts.concat(alts.length>1?[c]:[]).forEach(function(r){best=Math.max(best,djScore1(a,r))});return best}
 function quizCheck(){var z=QZ,it=z.q[0],i=document.getElementById("qin"),val=i?i.value:"";if(!val.trim())return;var ok=false;
 if(it.type==="py")ok=tl(val)===tl(it.v.p)||tz(val)===tz(it.v.h);
 else if(it.type==="dj"){it.sc=djScore(val,it.s.v);ok=it.sc>=.55}
