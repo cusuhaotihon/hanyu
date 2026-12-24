@@ -757,6 +757,12 @@ img,svg,video,canvas,table,pre{max-width:100%}
 .lcard .chip{flex:none;align-self:flex-start;border:1.5px solid var(--ink);font-weight:800;font-size:.72rem;border-radius:999px;padding:2px 9px}
 .lcard .chip.done{background:#bfe8cf;color:#1d5b37}.lcard .chip.part{background:var(--roset);color:var(--rosed)}
 @media (max-width:480px){.lno{width:50px;height:50px;font-size:.9rem;border-radius:15px}.ltx .lz{font-size:1.1rem}.ph.card{padding:16px 12px 12px}}
+.nag{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#fde4eb,#fff7e0)!important;border:2px solid var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important;margin:14px 0}
+.nag .ngx{flex:1;min-width:0}.nag h2{margin:0 0 4px;font-size:1.1rem}.nag p{margin:0 0 8px}
+.nag .ngf{display:flex;flex-wrap:wrap;gap:8px}
+.nag .ngf input{flex:1 1 180px;min-width:0;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:inherit}
+.nag .ngf button{flex:0 0 auto}
+@media (max-width:560px){.nag{flex-direction:column;align-items:center;text-align:center}.nag .ngf button{flex:1 1 100%}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <main id="app"><p class="muted">Đang tải bài học…</p></main>
@@ -1026,7 +1032,7 @@ if(window.crypto&&crypto.subtle&&crypto.subtle.importKey){return crypto.subtle.i
 return Promise.resolve("w:"+weakHash(salt+pw))}
 var AUTH={mode:"in",fails:0,until:0,av:0};
 function authView(msg){var m=AUTH.mode,cl=hzCanGoogle(),h='<div class="acard"><div class="ahero">'+cat(m==="up"?"cheer":m==="fg"?"think":"happy",116,AUTH.av)+'<div><h1>Xiaomaomi</h1><p>小猫咪 · Mỗi ngày một chút</p></div></div>';
-if(m==="fg"){h+='<h2 class="ah2">Quên mật khẩu</h2><p class="muted">Nhập email bạn đã dùng để đăng ký. Mèo sẽ gửi thư có đường link đặt mật khẩu mới.</p><form id="af" novalidate><label>Email<input id="au" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="ban@vidu.com" value="'+esc(AUTH.em||"")+'"></label><p class="amsg" id="amsg" role="alert">'+(msg||"")+'</p><button class="pri" type="submit" id="asub">Gửi thư đặt lại mật khẩu</button></form><p class="note"><a href="#" data-m="in">← Quay lại đăng nhập</a></p><p class="note">Không thấy thư sau vài phút? Xem trong mục Thư rác hoặc Quảng cáo. Tài khoản tên đăng nhập cũ (không có email) chỉ nằm trên máy và không lấy lại được mật khẩu.</p>'+(cl?'':'<p class="note">Bản đang mở chạy trong Claude nên không gửi được thư. Hãy dùng bản web public: cusuhaotihon.github.io/hanyu</p>');return h+'</div>'}
+if(m==="fg"){h+='<h2 class="ah2">Quên mật khẩu</h2><p class="muted">Nhập email bạn đã dùng để đăng ký. Mèo sẽ gửi thư có đường link đặt mật khẩu mới.</p><form id="af" novalidate><label>Email<input id="au" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="ban@vidu.com" value="'+esc(AUTH.em||"")+'"></label><p class="amsg" id="amsg" role="alert">'+(msg||"")+'</p><button class="pri" type="submit" id="asub">Gửi thư đặt lại mật khẩu</button></form><p class="note"><a href="#" data-m="in">← Quay lại đăng nhập</a></p><p class="note">Không thấy thư sau vài phút? Xem trong mục Thư rác hoặc Quảng cáo.</p>'+(cl?'':'<p class="note">Bản đang mở chạy trong Claude nên không gửi được thư. Hãy dùng bản web public: cusuhaotihon.github.io/hanyu</p>');return h+'</div>'}
 h+='<div class="segtabs" role="tablist" style="align-self:center"><a href="#" data-m="in" aria-current="'+(m==="in")+'">Đăng nhập</a><a href="#" data-m="up" aria-current="'+(m==="up")+'">Tạo tài khoản</a></div>';
 var upEmail=m==="up"&&cl;
 h+='<form id="af" autocomplete="on" novalidate><label>'+(m==="in"?(cl?"Email hoặc tên đăng nhập":"Tên đăng nhập"):upEmail?"Email":"Tên đăng nhập")+'<input id="au" type="'+(upEmail?"email":"text")+'" autocomplete="'+(upEmail?"email":"username")+'" autocapitalize="off" spellcheck="false" placeholder="'+(m==="in"?(cl?"ban@vidu.com hoặc meo_hoc":"ví dụ: meo_hoc"):upEmail?"ban@vidu.com":"ví dụ: meo_hoc")+'" value="'+esc(AUTH.em||"")+'"></label>';
@@ -1038,8 +1044,7 @@ var hasOld=false;try{hasOld=!!(localStorage.getItem("hsk2-progress-v1")||localSt
 if(hasOld)h+='<label class="chk"><input id="amig" type="checkbox" checked> Mang tiến độ học đang có trên thiết bị này vào tài khoản mới</label>'}
 h+='<p class="amsg" id="amsg" role="alert">'+(msg||"")+'</p><button class="pri" type="submit" id="asub">'+(m==="up"?"Tạo tài khoản":"Đăng nhập")+'</button></form>';
 if(cl)h+='<div class="or"><span>hoặc</span></div><button type="button" class="gbtn" id="agoog"><b class="gg">G</b> Tiếp tục với Google</button>';
-if(cl)h+='<p class="note">Tài khoản email và Google được lưu qua Firebase của Google: mật khẩu được mã hóa, mình không đọc được. Quên mật khẩu thì bấm "Quên mật khẩu?" để nhận thư đặt lại. Tiến độ học đồng bộ giữa các thiết bị.</p>'+(m==="in"?'<p class="note">Tài khoản tên đăng nhập cũ chỉ nằm trên thiết bị này. Sau khi đăng nhập, vào Cài đặt → Gắn email để lấy lại được mật khẩu khi quên.</p>':'');
-else h+='<p class="note">Bản đang mở chạy trong Claude nên chỉ tạo được tài khoản trên thiết bị này, và nếu quên mật khẩu thì không lấy lại được. Muốn đăng ký bằng email (có quên mật khẩu) và học trên nhiều máy, hãy mở bản web public: cusuhaotihon.github.io/hanyu</p>';
+if(!cl)h+='<p class="note">Bản đang mở chạy trong Claude nên chỉ tạo được tài khoản trên thiết bị này, và nếu quên mật khẩu thì không lấy lại được. Muốn đăng ký bằng email (có quên mật khẩu) và học trên nhiều máy, hãy mở bản web public: cusuhaotihon.github.io/hanyu</p>';
 if(m==="in"&&Object.keys(accList()).length)h+='<p class="note">Tài khoản trên thiết bị này: '+Object.keys(accList()).map(function(u){var r=accList()[u];return '<a href="#" class="apick" data-u="'+esc(r.em||u)+'">'+esc(r.em||(r.g?r.name+" (Google)":u))+'</a>'}).join(", ")+'</p>';
 return h+'</div>'}
 function showAuth(msg){var el=document.getElementById("auth");if(!el){el=document.createElement("div");el.id="auth";document.body.appendChild(el)}
@@ -1151,7 +1156,7 @@ return hzReady(force?9000:10000).then(function(h){if(!h){cloudStat("off");return
 if(!ok){if(!force){cloudStat("relogin");return null}if((accInfo()||{}).em)throw {code:"relogin-email"};return H.signIn().then(function(gu){if(gu.uid!==uid)throw {code:"Tài khoản Google khác với tài khoản đang dùng"};return true})}return true}).then(function(go){if(!go)return;
 return H.get(uid).then(function(d){var lx=xpOf(u),empty=!lsGet("hsk-extra-v1:"+u)&&!lsGet("hsk2-progress-v1:"+u);
 if(d&&((d.s||0)>lx||empty)&&(d.p||d.x)&&!sessionStorage.getItem("hz-pulled")){cloudApply(u,d);try{sessionStorage.setItem("hz-pulled","1")}catch(e){}toast("Đã cập nhật tiến độ từ đám mây");setTimeout(function(){location.reload()},600);return}
-if(!d||isDirty(u)||(d.s||0)<lx)return cloudPush(u);cloudStat("ok")}).then(function(){if(!CL.timer){CL.timer=setInterval(function(){var uu=accUser();if(isG(uu)&&!document.hidden&&CL.state==="ok"&&isDirty(uu))cloudPush(uu).catch(function(){})},20000);document.addEventListener("visibilitychange",function(){var uu=accUser();if(document.hidden&&isG(uu)&&CL.state==="ok"&&isDirty(uu))cloudPush(uu).catch(function(){})})}})}).catch(function(e){cloudStat(force?"relogin":"err");if(force)toast(gErr(e))})}
+if(!d||isDirty(u)||(d.s||0)<lx)return cloudPush(u);cloudStat("ok");if(typeof lbPush==="function")lbPush(u)}).then(function(){if(!CL.timer){CL.timer=setInterval(function(){var uu=accUser();if(isG(uu)&&!document.hidden&&CL.state==="ok"&&isDirty(uu))cloudPush(uu).catch(function(){})},20000);document.addEventListener("visibilitychange",function(){var uu=accUser();if(document.hidden&&isG(uu)&&CL.state==="ok"&&isDirty(uu))cloudPush(uu).catch(function(){})})}})}).catch(function(e){cloudStat(force?"relogin":"err");if(force)toast(gErr(e))})}
 
 /* ===== Khung app: thanh trên, thanh tab dưới, Học (Từ vựng / Bài học / Ngữ pháp), Từ điển, Hồ sơ ===== */
 var PAL=["#c9667f","#7b68b5","#3f9a8a","#d9824a","#4f86c6","#b0679c","#6f8f3e"];
@@ -1176,7 +1181,7 @@ function rwHtml(v){return '<div class="rw">'+wcardHtml(v)+'<div><button id="rwn"
 function learn(sub,lv){sub=sub||ST.ui.sub||"bai";lv=lv||dlv();ST.ui.sub=sub;ST.ui.lv=lv;saveExtra();
 var h='<nav class="segtabs" aria-label="Học">'+[["tu","Từ vựng"],["bai","Bài học"],["nph","Ngữ pháp"]].map(function(t){return '<a href="#hoc/'+t[0]+'/'+lv+'" aria-current="'+(t[0]===sub)+'">'+t[1]+'</a>'}).join("")+'</nav>';
 h+=sub==="tu"?lVocab():sub==="nph"?lGram(lv):lCourse(lv);
-root.innerHTML=h;setStatus(ref?"Đã đồng bộ":"Lưu trên thiết bị này");
+root.innerHTML=h;setStatus(ref?"Đã đồng bộ":"");
 var sel=document.getElementById("lvsel");if(sel)sel.addEventListener("change",function(){location.hash="hoc/"+sub+"/"+sel.value});
 wireFilter("fq",sub==="nph"?".gcard":".lcard",sub==="nph"?null:".ph");
 window.scrollTo(0,0)}
@@ -1302,7 +1307,7 @@ function hdrStats(){var s=streak();return '<div class="chips"><span class="pill"
 function home2(){stDef();var t=TD(),att=!!ST.att[t],wd=weekDays(),wn=wd.filter(function(d){return ST.att[d]}).length,s=streak(),lv=lvlOf(ST.xp);
 var d=new Date(),mo=d.getMonth()+1;
 var inf=accInfo()||{},nm=inf.name||"bạn",mood=att?(s>=7?"cheer":"happy"):"think",say=att?"Giỏi lắm! Mình cùng học tiếp nhé.":planDone()?"Gần xong nhiệm vụ rồi, cố lên!":"Meo! Hôm nay chưa điểm danh đó nha.";
-var h=greetHeader();
+var h=greetHeader()+cloudNag();
 h+='<section class="att card"><div class="dcard"><small>Tháng '+mo+'</small><b>'+d.getDate()+'</b><span>'+["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"][d.getDay()]+'</span></div>';
 h+='<div class="attm"><div class="flame"><span class="fl" aria-hidden="true">'+tile("flame")+'</span><span><b>'+(s?s+' ngày liên tiếp':'Chuỗi mới')+'</b><small>Chuỗi điểm danh</small></span></div>';
 h+='<div class="wk">'+wd.map(function(x,i){var st=ST.att[x],c=st?(st===2?"frz":"ok"):x===t?"now":x<t?"miss":"";return '<span class="wd '+c+'"><small>'+DOW[i]+'</small><i>'+(st===2?'❄':st?ic("check"):x===t?'•':'')+'</i></span>'}).join("")+'</div>';
@@ -1316,7 +1321,7 @@ h+='<section class="card stack"><div class="row"><h2>Lộ trình</h2><a href="#l
 var wi=weeklyItems();h+='<section class="card stack"><div class="row"><h2>Nhiệm vụ tuần</h2><small class="muted">Làm xong nhận vàng</small></div>'+wi.map(function(w){var ok=w.n>=w.m;return '<div class="pi'+(ok?' ok':'')+'"><span class="ck2">'+(ok?ic("check"):'')+'</span><span class="tx"><b>'+w.t+'</b><div class="bar"><i style="width:'+Math.round(w.n/w.m*100)+'%"></i></div></span><span class="cn">'+w.n+'/'+w.m+' · +'+w.g+'</span></div>'}).join("")+'</section>';
 var xs=wd.map(function(x){return ST.xpd[x]||0}),mx=Math.max.apply(null,xs.concat([40])),tw=xs.reduce(function(a,b){return a+b},0),tier=tw>=500?"Vàng":tw>=250?"Bạc":tw>=100?"Đồng":"Chưa có huy hiệu";
 h+='<section class="card stack"><div class="row"><h2>XP tuần này</h2><b>'+tw+' XP</b></div><div class="xpb">'+xs.map(function(v,i){return '<span class="xc"><i style="height:'+Math.round(v/mx*100)+'%"></i><small>'+DOW[i]+'</small></span>'}).join("")+'</div><small class="muted">Huy hiệu tuần: '+tier+' (Đồng 100 · Bạc 250 · Vàng 500 XP).</small></section><p class="note" id="sync"></p>';
-h+=rankMini();root.innerHTML=h;greetWire(root);setStatus(ref?"Đã đồng bộ":"Lưu trên thiết bị này");
+h+=rankMini();root.innerHTML=h;greetWire(root);nagWire(root);setStatus(ref?"Đã đồng bộ":"");
 document.getElementById("attbtn").addEventListener("click",function(){if(!ST.att[TD()])doAttend();home2();attModal()});window.scrollTo(0,0)}
 function monthCal(y,m){var f=new Date(y,m,1),dim=new Date(y,m+1,0).getDate(),off=(f.getDay()+6)%7,t=TD(),h='<div class="cal">'+DOW.map(function(x){return '<small>'+x+'</small>'}).join("");for(var i=0;i<off;i++)h+='<span></span>';
 for(var d=1;d<=dim;d++){var k=y+"-"+("0"+(m+1)).slice(-2)+"-"+("0"+d).slice(-2),st=ST.att[k],lrn=ST.xpd[k]>0;h+='<span class="cd'+(st===2?' frz':st?' ok':lrn?' lr':'')+(k===t?' now':'')+'">'+(st===2?'❄':st?'✓':d)+'</span>'}return h+'</div>'}
@@ -1340,7 +1345,7 @@ else if(window.uRoad||typeof uRoad==='function'){h+=uRoad(lv)}else{h+='<p class=
 PHL.forEach(function(p,pi){var ls=D.filter(function(l){return l.n>=p[1]&&l.n<=p[2]});if(!ls.length)return;var pdn=ls.filter(function(l){return isDone(l.n)}).length;
 h+='<section class="chap card"><div class="row"><h2>'+esc(p[0])+'</h2><small class="muted">'+pdn+'/'+ls.length+'</small></div><div class="path">'+ls.map(function(l,i){var tr=lessonTier(l.n),cur=nx&&nx.n===l.n,off=[0,34,58,34,0,-34,-58,-34][i%8];
 return '<a class="node t'+tr+(cur?' cur':'')+(steps(l.n)&&!tr?' part':'')+'" href="#bai-'+l.n+'" style="--o:'+off+'px" title="'+esc(l.title)+'">'+(cur?'<em>'+cat("happy",30,(accInfo()||{}).av)+'Bạn ở đây</em>':'')+'<b>'+esc(nlabel(l.n))+'</b><span>'+esc(l.title.length>26?l.title.slice(0,25)+"…":l.title)+'</span><i>'+(tr?"★★★".slice(0,tr):"")+'</i></a>'}).join("")+'</div></section>'})}
-h+='<p class="note" id="sync"></p>';root.innerHTML=h;setStatus(ref?"Đã đồng bộ":"Lưu trên thiết bị này");
+h+='<p class="note" id="sync"></p>';root.innerHTML=h;setStatus(ref?"Đã đồng bộ":"");
 document.getElementById("rlv").addEventListener("change",function(){location.hash="lotrinh/"+this.value+"/"+view});
 document.getElementById("gedit").addEventListener("click",function(){var b=document.getElementById("gbox");b.hidden=!b.hidden});
 function sv(){ST.goal={m:+document.getElementById("gm").value,d:+document.getElementById("gd").value};saveExtra();lotrinh(lv,view);document.getElementById("gbox").hidden=false}
@@ -1372,7 +1377,7 @@ h+='<section class="card stack"><h2>Kho từ của bạn</h2><div class="stats t
 h+='<section class="card stack"><div class="row"><h2>Lịch chuỗi · Tháng '+(d.getMonth()+1)+'/'+d.getFullYear()+'</h2></div>'+monthCal(d.getFullYear(),d.getMonth())+'</section>';
 var cs=streak(),srsAll=srsK.length,ach=[["Bước đầu","Xong 1 bài học",d1+d2+d3>=1],["Chăm chỉ","Chuỗi 3 ngày",cs>=3],["Một tuần lửa","Chuỗi 7 ngày",cs>=7],["Bền bỉ","Chuỗi 30 ngày",cs>=30],["Kho từ 50","50 từ trong kho ôn",srsAll>=50],["Kho từ 200","200 từ trong kho ôn",srsAll>=200],["Thuần thục","3 bài đạt 90%",L.filter(function(l){return lessonTier(l.n)===3}).length>=3],["Trọn HSK 2","Xong mọi bài HSK 2",d2===DATA.length],["Khởi động","Đạt 100 XP",ST.xp>=100],["Ngàn điểm","Đạt 1000 XP",ST.xp>=1000],["Thử thách","Làm thử thách ngày",Object.keys(ST.day).some(function(k){return ST.day[k].ch})],["Ghi nhớ","Giữ 3 từ lên cấp 5",srsK.filter(function(k){return ST.srs[k].l>=5}).length>=3]],nok=ach.filter(function(a){return a[2]}).length;
 h+='<section class="card stack"><h2>Thành tích '+nok+'/'+ach.length+'</h2><div class="ach">'+ach.map(function(a){return '<div class="a'+(a[2]?' ok':'')+'"><b>'+(a[2]?'★ ':'☆ ')+a[0]+'</b><small>'+a[1]+'</small></div>'}).join("")+'</div></section><p class="note" id="sync"></p>';
-root.innerHTML=h;setStatus(ref?"Đã đồng bộ tiến độ bài học":"Lưu trên thiết bị này; dữ liệu ôn tập chỉ ở thiết bị này");window.scrollTo(0,0)}
+root.innerHTML=h;setStatus(ref?"Đã đồng bộ tiến độ bài học":"");window.scrollTo(0,0)}
 
 /* ===== Lời chào người học + Bảng xếp hạng 排行榜 =====
    Bảng chung: Firestore lb/<uid> = {n tên hiển thị, av màu mèo, x tổng XP, wk thứ Hai của tuần, wx XP tuần đó, st chuỗi, t lúc cập nhật}.
@@ -1417,23 +1422,23 @@ if(!force&&RK.cache&&Date.now()-RK.at<60000)return Promise.resolve();RK.loading=
 return lbPush(u).then(function(){return HZC.lbTop(200)}).then(function(a){RK.cache=a;RK.at=Date.now();RK.loading=false},function(e){RK.loading=false;RK.err=String(e&&(e.code||e.message)||e)})}
 
 function rankPage(){stDef();var u=accUser(),cloudOk=isG(u)&&(!!window.HZC||HZ_HOST);
-if(!RK.scope)RK.scope=cloudOk?"all":"dev";
+if(HZ_HOST)RK.scope="all";else if(!RK.scope)RK.scope=cloudOk?"all":"dev";
 var app=document.getElementById("app");app.innerHTML=rankHtml();rankWire();
 if(RK.scope==="all"&&cloudOk&&(!RK.cache||Date.now()-RK.at>60000)){RK.loading=true;app.innerHTML=rankHtml();rankWire();hzReady(6000).then(function(){return lbLoad(true)}).then(function(){if(location.hash==="#xephang"){app.innerHTML=rankHtml();rankWire()}})}}
 function rankHtml(){var u=accUser(),cloud=isG(u),per=RK.per,key=per==="wk"?"wx":per==="st"?"st":"x",unit=per==="st"?" ngày":" XP";
 var h='<header class="rkh"><div><h1>Bảng xếp hạng <span class="zh" lang="zh">排行榜</span></h1><p class="muted">Páihángbǎng · '+(per==="wk"?"Bảng tuần làm mới mỗi thứ Hai.":per==="st"?"Ai giữ chuỗi điểm danh dài nhất?":"Tổng XP từ trước tới giờ.")+'</p></div>'+cat("cheer",72,(accInfo()||{}).av)+'</header>';
-h+='<div class="rktabs" role="tablist" aria-label="Phạm vi">'+[["all","Mọi người"],["dev","Trên máy này"]].map(function(t){return '<button type="button" role="tab" data-sc="'+t[0]+'" aria-selected="'+(RK.scope===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>';
+if(!HZ_HOST)h+='<div class="rktabs" role="tablist" aria-label="Phạm vi">'+[["all","Mọi người"],["dev","Trên máy này"]].map(function(t){return '<button type="button" role="tab" data-sc="'+t[0]+'" aria-selected="'+(RK.scope===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>';
 h+='<div class="rkper" role="tablist" aria-label="Xếp theo">'+[["wk","Tuần này"],["x","Tổng XP"],["st","Chuỗi ngày"]].map(function(t){return '<button type="button" role="tab" data-per="'+t[0]+'" aria-selected="'+(per===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>';
 var rows;
 if(RK.scope==="all"){
-if(!cloud)return h+'<section class="card rkempty">'+cat("think",80)+'<p><b>Bảng chung dành cho tài khoản Google hoặc email.</b><br>Tài khoản này chỉ lưu trên máy nên chưa vào được bảng chung. Vào Cài đặt tài khoản để gắn email, hoặc xem tab “Trên máy này”.</p></section>';
+if(!cloud)return h+'<section class="card rkempty">'+cat("think",80)+'<p><b>Bảng chung dành cho tài khoản Google hoặc email.</b><br>Tài khoản này chưa được lưu lên mạng. '+(HZ_HOST?'<a href="#">Gắn email ở Trang chủ</a> để lên bảng.':'Hãy mở bản web public cusuhaotihon.github.io/hanyu và đăng nhập bằng email hoặc Google, hoặc xem tab “Trên máy này”.')+'</p></section>';
 if(!window.HZC&&!RK.cache)return h+'<section class="card rkempty">'+cat("think",80)+'<p>Chưa tải được dịch vụ đồng bộ. Bảng chung chỉ có trên web public, hãy kiểm tra mạng rồi mở lại trang này.</p></section>';
 if(RK.loading&&!RK.cache)return h+'<section class="card rkempty"><p>Mèo đang đi gom điểm của mọi người…</p></section>';
 if(RK.err&&!RK.cache)return h+'<section class="card rkempty">'+cat("think",80)+'<p>Chưa tải được bảng xếp hạng ('+esc(RK.err.slice(0,60))+'). Thử lại sau nhé.</p><button type="button" class="btn" id="rkre">Thử lại</button></section>';
 rows=cloudRows();if(lbHidden())rows=rows.filter(function(r){return !r.me})}
 else rows=localRows();
 rows.sort(function(a,b){return (b[key]-a[key])||(b.x-a.x)||(a.n<b.n?-1:1)});
-var shown=rows.filter(function(r){return r[key]>0||r.me});
+var shown=rows;
 var meI=-1;shown.forEach(function(r,i){if(r.me)meI=i});
 if(!shown.length)h+='<section class="card rkempty">'+cat("happy",80)+'<p>Chưa có ai ghi điểm '+(per==="wk"?"tuần này":"")+'. Học một bài để đứng đầu bảng nào!</p></section>';
 else{var top=shown.slice(0,3),ord=[1,0,2].filter(function(i){return top[i]});
@@ -1452,6 +1457,11 @@ var re=document.getElementById("rkre");if(re)re.onclick=function(){RK.cache=null
 var hd=document.getElementById("rkhide");if(hd)hd.onchange=function(){ST.lbh=hd.checked?1:0;saveExtra();lbPush(accUser()).then(function(){RK.at=0;rankPage()});toast(hd.checked?"Đã ẩn bạn khỏi bảng chung.":"Bạn đã có mặt trên bảng chung.")}}
 function rankMini(){var rows=localRows(),u=accUser();var cloud=isG(u)&&RK.cache?cloudRows():null;var src=cloud&&!lbHidden()?cloud:rows;src.sort(function(a,b){return b.wx-a.wx||b.x-a.x});var i=-1;src.forEach(function(r,k){if(r.me)i=k});
 return '<a class="card rkmini" href="#xephang"><i class="mt">'+tile("trophy")+'</i><span><b>Bảng xếp hạng tuần</b><small>'+(i>=0&&src.length>1?"Bạn đang hạng "+(i+1)+"/"+src.length+(cloud?" trên bảng chung":" trên máy này"):"Xem ai học chăm nhất tuần này")+'</small></span><span class="go">›</span></a>'}
+
+function cloudNag(){var u=accUser();if(!HZ_HOST||isG(u))return "";
+return '<section class="card nag" id="nag">'+cat("think",72,(accInfo()||{}).av)+'<div class="ngx"><h2>Lưu tài khoản lên mạng</h2><p class="muted">Tài khoản này mới nằm trên máy này nên chưa lên được Bảng xếp hạng và có thể mất nếu xoá dữ liệu trình duyệt. Gắn email để giữ tiến độ trên mọi thiết bị.</p>'
++'<div class="ngf"><input id="lkE" type="email" autocomplete="email" placeholder="Email của bạn"><input id="lkP" type="password" autocomplete="new-password" placeholder="Mật khẩu mới (ít nhất 6 ký tự)"><input id="lkP2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu"><button type="button" id="lkGo" class="btn-or">Gắn email</button></div><p class="amsg" id="lkMsg" role="alert"></p></div></section>'}
+function nagWire(root){var b=(root||document).querySelector("#nag #lkGo");if(b)b.onclick=function(){linkEmail()}}
 
 /* ===== Động cơ luyện tập chung, ôn từ ngắt quãng, thử thách, gõ câu, phát âm, phòng chơi ===== */
 function tl(s){return norm(s).replace(/[^a-z]/g,"")}
@@ -2017,7 +2027,7 @@ h+='<div class="opt-row"><span>Chế độ</span><div class="seg" id="role"><but
 h+='<div class="top"><span class="note">'+(GT.role?'Lời thoại của vai '+esc(GT.role)+' đang bị che. Hãy nói thử rồi chạm để kiểm tra.':'Đọc to từng câu, bật phần dịch để so sánh.')+'</span><span><button id="tp" aria-pressed="'+GT.pin+'">Pinyin</button> <button id="tv" aria-pressed="'+GT.vi+'">Nghĩa tiếng Việt</button></span></div>';
 h+='<div class="stack dlg'+(GT.pin?'':' nop')+(GT.vi?'':' nov')+'" id="dlg">'+l.dialogue.map(function(d,i){var mine=GT.role&&d.who===GT.role;return '<div class="ln'+(mine?' role cover':'')+'" data-i="'+i+'"><b>'+esc(d.who)+'</b><span class="z">'+esc(d.z)+'</span><span class="p">'+esc(d.p)+'</span><span class="v">'+esc(d.v)+'</span></div>'}).join("")+'</div>';
 h+='<div class="seg"><button id="show">Hiện tất cả lời thoại</button><button class="pri" id="fin">'+(ST.talk[n]?'✓ Đã luyện. Chạm để bỏ':'Tôi đã luyện xong đoạn này')+'</button><a class="btn" href="#bai-'+n+'-vocab">Mở bài đầy đủ</a></div>';
-root.innerHTML=h;setStatus(ref?"Đã đồng bộ":"Lưu trên thiết bị này");
+root.innerHTML=h;setStatus(ref?"Đã đồng bộ":"");
 segWire("role",function(v){GT.role=v||null;render()});
 document.getElementById("tp").addEventListener("click",function(){GT.pin=!GT.pin;render()});
 document.getElementById("tv").addEventListener("click",function(){GT.vi=!GT.vi;render()});
