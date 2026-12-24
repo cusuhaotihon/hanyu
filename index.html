@@ -763,6 +763,27 @@ img,svg,video,canvas,table,pre{max-width:100%}
 .nag .ngf input{flex:1 1 180px;min-width:0;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:inherit}
 .nag .ngf button{flex:0 0 auto}
 @media (max-width:560px){.nag{flex-direction:column;align-items:center;text-align:center}.nag .ngf button{flex:1 1 100%}}
+/* ===== Thẻ nổi rõ trên nền + đổi màu khi trỏ chuột ===== */
+.card,#app>header{border:2px solid var(--ink)!important;box-shadow:0 5px 0 var(--ink)!important}
+.card .card{border-width:1.5px!important;box-shadow:0 3px 0 rgba(43,38,38,.35)!important}
+header.hello.greet{background:linear-gradient(135deg,#ffffff 0%,#fff6f8 45%,#fcd9e3 100%)!important}
+section.att.card{background:linear-gradient(135deg,#fffdf8 0%,#fff1e6 100%)!important}
+.att .dcard{background:#fff;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+:root{--p1h:#c7d9f4;--p2h:#d8cbf5;--p3h:#fbcab0;--p4h:#c3e8d1;--p5h:#f8c3d4;--p6h:#bce4e8}
+.pc,.uit,.lcard,.lvc,.pi,.tocl a,.btep,.rkmini,#app a.card,#app button.card,.gcard,.btch,.bt-tile{transition:background-color .15s,transform .12s,box-shadow .12s,filter .15s}
+@media (hover:hover){
+.pc.p1:hover{background-color:var(--p1h)!important}.pc.p2:hover{background-color:var(--p2h)!important}.pc.p3:hover{background-color:var(--p3h)!important}
+.pc.p4:hover{background-color:var(--p4h)!important}.pc.p5:hover{background-color:var(--p5h)!important}.pc.p6:hover{background-color:var(--p6h)!important}
+.pc:hover{transform:translateY(-3px)}
+.uit:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(43,38,38,.3)}
+.uit.t-v:hover{background:var(--p2h)!important}.uit.t-g:hover{background:var(--p3h)!important}.uit.t-d:hover{background:var(--p4h)!important}.uit.t-c:hover{background:var(--p1h)!important}.uit.t-q:hover{background:var(--p5h)!important}.uit.nx:hover{background:#fde4eb!important}
+.lcard:hover{background:color-mix(in srgb,var(--c) 28%,var(--card))!important}
+.lvc:hover{filter:saturate(1.2) brightness(.95);transform:translateY(-3px)}
+.pi:hover,.tocl a:hover:not([aria-current="true"]),.btep:hover,.btch:hover,.gcard:hover,#app a.card:hover,#app button.card:hover{background:#fcd9e3!important}
+.rkmini:hover{background:linear-gradient(135deg,#ffe9a6,#fcd9e3)!important;transform:translateY(-2px)}
+#app a.card:hover,#app button.card:hover,.btep:hover{transform:translateY(-2px)}
+.segtabs a:not([aria-current="true"]):hover,.rktabs button:not([aria-selected="true"]):hover,.rkper button:not([aria-selected="true"]):hover{background:#fcd9e3}
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <main id="app"><p class="muted">Đang tải bài học…</p></main>
