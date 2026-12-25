@@ -819,6 +819,45 @@ section.att.card{background:linear-gradient(135deg,#fffdf8 0%,#fff1e6 100%)!impo
 .lvc::after{display:none}
 .lvc::before{left:18px;top:-15px;width:52px;height:18px;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 18'%3E%3Cpath d='M2 17 L10 2 L18 17Z M30 17 L38 2 L46 17Z' fill='%23f4a3b8' stroke='%232b2626' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
 .lvgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+/* ===== Làng Chữ: cổng làng riêng + lưới 8 khu phố đều nhau ===== */
+.btgate{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#fde4eb,#fff3c9)!important;padding:16px 20px!important;margin:6px 0 4px}
+.btgate .gt{flex:none;width:72px;height:72px;border-radius:50%;background:#fffdf7;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.btgate .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.btgate .kick{font-weight:800;color:var(--rosed);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.btgate b{font-size:1.15rem}
+.btgate small{color:#6d6060}
+.btgate .go{flex:none;background:var(--fur);color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:0 3px 0 #000}
+@media (any-hover:hover){.btgate:hover{background:linear-gradient(135deg,#f9c6d6,#ffe39b)!important;transform:translateY(-3px)}}
+.btsub{font-size:1.05rem;margin:22px 0 8px}
+.btmap{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;grid-auto-rows:1fr}
+.btmap .btep{height:100%;min-height:118px;align-items:center;margin:0!important}
+.btmap .btep .tx b{display:block;line-height:1.3}
+.btmap .btep .gl{font-size:2.1rem}
+@media (max-width:1100px){.btmap{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:560px){.btmap{grid-template-columns:minmax(0,1fr)!important}.btmap .btep{min-height:92px}.btgate{flex-wrap:wrap}.btgate .go{width:100%;text-align:center}}
+/* ===== Nút loa đồng bộ: tròn, icon ở chính giữa ===== */
+.sp,.gsp{width:38px!important;height:38px!important;min-width:38px;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center;background:#fffdf7!important;border:2px solid var(--ink)!important;box-shadow:0 2px 0 var(--ink)!important;color:var(--rosed)!important;cursor:pointer;line-height:0;flex:none;vertical-align:middle}
+.sp svg,.gsp svg{width:19px!important;height:19px!important;margin:0!important;display:block}
+.sp.big2{width:52px!important;height:52px!important;min-width:52px}
+.sp.big2 svg{width:26px!important;height:26px!important}
+.sp:hover,.gsp:hover{background:#fde4eb!important}
+.sp:active,.gsp:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)!important}
+button .ic+span,a .ic+span{vertical-align:middle}
+.btn-or>.ic,.btn>.ic{vertical-align:-3px;margin-right:6px}
+/* ===== Hiệu ứng nhận vàng ===== */
+.coinpop{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:9999;background:#fff3c9;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);border-radius:999px;padding:8px 18px;font-weight:900;color:#8a5a00;pointer-events:none;animation:coinup 1.4s ease forwards}
+.coinpop span{display:inline-block;animation:coinspin .6s ease}
+@keyframes coinup{0%{opacity:0;transform:translate(-50%,12px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}
+@keyframes coinspin{from{transform:rotateY(0)}to{transform:rotateY(720deg)}}
+.btmap{grid-auto-rows:auto!important;gap:18px!important;align-items:stretch}
+.btmap .btep{height:auto!important;min-height:132px!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:8px!important;padding:16px 16px 14px!important;overflow:hidden}
+.btmap .btep .no{width:32px;height:32px}
+.btmap .btep .tx{width:100%;position:relative;z-index:1}
+.btmap .btep .tx b{font-size:1.02rem}
+.btmap .btep .tx small{font-size:.8rem;line-height:1.45;margin-top:2px}
+.btmap .btep .gl{position:absolute;right:10px;top:8px;font-size:2.6rem;line-height:1;opacity:.9;z-index:0}
+@media (max-width:1180px){.btmap{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.btmap .btep .tx b,.btmap .btep .tx small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}.btmap .btep .tx b{padding-right:44px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <main id="app"><p class="muted">Đang tải bài học…</p></main>
@@ -1523,6 +1562,16 @@ return '<section class="card nag" id="nag">'+cat("think",72,(accInfo()||{}).av)+
 +'<div class="ngf"><input id="lkE" type="email" autocomplete="email" placeholder="Email của bạn"><input id="lkP" type="password" autocomplete="new-password" placeholder="Mật khẩu mới (ít nhất 6 ký tự)"><input id="lkP2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu"><button type="button" id="lkGo" class="btn-or">Gắn email</button></div><p class="amsg" id="lkMsg" role="alert"></p></div></section>'}
 function nagWire(root){var b=(root||document).querySelector("#nag #lkGo");if(b)b.onclick=function(){linkEmail()}}
 
+/* Tiếng "keng" khi nhận vàng */
+var GOLDSEEN=typeof WeakMap!=="undefined"?new WeakMap():null,ACX=null;
+function coinChime(n){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ACX=ACX||new C();if(ACX.state==="suspended")ACX.resume();var t=ACX.currentTime,reps=n>=15?3:2;
+for(var k=0;k<reps;k++){[1318.5,1975.5].forEach(function(f,j){var o=ACX.createOscillator(),g=ACX.createGain();o.type="triangle";o.frequency.value=f*(1+k*0.06);var st=t+k*0.11+j*0.07;
+g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(0.22,st+0.01);g.gain.exponentialRampToValueAtTime(0.0001,st+0.35);o.connect(g);g.connect(ACX.destination);o.start(st);o.stop(st+0.4)})}}catch(e){}}
+function coinPop(n){try{var d=document.createElement("div");d.className="coinpop";d.innerHTML='<span>🪙</span> +'+n+' vàng';document.body.appendChild(d);setTimeout(function(){d.remove()},1400)}catch(e){}}
+(function(){if(!GOLDSEEN)return;var _sd=stDef,_se=saveExtra;
+stDef=function(){var r=_sd.apply(this,arguments);if(window.ST&&false){}try{if(ST&&!GOLDSEEN.has(ST))GOLDSEEN.set(ST,ST.gold||0)}catch(e){}return r};
+saveExtra=function(){try{if(ST){var prev=GOLDSEEN.has(ST)?GOLDSEEN.get(ST):null,now=ST.gold||0;if(prev!=null&&now>prev){coinChime(now-prev);coinPop(now-prev)}GOLDSEEN.set(ST,now)}}catch(e){}return _se.apply(this,arguments)}})();
+
 /* ===== Động cơ luyện tập chung, ôn từ ngắt quãng, thử thách, gõ câu, phát âm, phòng chơi ===== */
 function tl(s){return norm(s).replace(/[^a-z]/g,"")}
 function tz(s){return String(s||"").replace(/[\s\u3000，。！？、；：,.!?;:"“”'’‘…—\-~·（）()]/g,"")}
@@ -1959,8 +2008,8 @@ function btTile(ch,big){return '<button class="bttile'+(big?' big':'')+'" data-b
 function btBubble(mood,txt){return '<div class="btstory">'+cat(mood||"happy",92,(accInfo()||{}).av)+'<div class="bub"><p>'+esc(txt)+'</p></div></div>'}
 function btList(){stDef();var h='<div class="top"><a href="#chu">← Luyện chữ</a></div><header><h1>Bộ thủ · Làng Chữ</h1><p class="muted">Đi cùng mèo Xiaomaomi qua Làng Chữ: mỗi tập là một khu phố, mỗi bộ thủ là một nhân vật. Hiểu bộ là đoán được nghĩa, có khi cả cách đọc của chữ mới.</p></header>';
 h+=btBubble("cheer","Meo! Mỗi chữ Hán giống một ngôi nhà ghép từ vài viên gạch. Học các viên gạch ấy trước, rồi mình cùng xây chữ nhé!");
-h+='<div class="btmap">';
-h+='<a class="btep card" href="#bothu-0"><span class="no">0</span><span class="tx"><b>Cổng làng: chữ được tạo ra thế nào?</b><small>4 cách tạo chữ · 7 quy tắc thứ tự nét · vị trí của bộ</small></span><span class="gl">一</span></a>';
+h+='<a class="btgate card" href="#bothu-0"><span class="gt">'+cat("happy",64)+'</span><span class="tx"><small class="kick">Bắt đầu từ đây · Tập 0</small><b>Cổng làng: chữ được tạo ra thế nào?</b><small>4 cách tạo chữ · 7 quy tắc thứ tự nét · vị trí của bộ</small></span><span class="go">Vào cổng ›</span></a>';
+h+='<h2 class="btsub">8 khu phố của Làng Chữ</h2><div class="btmap">';
 BT.forEach(function(e,i){var b=btBest(i+1);h+='<a class="btep card'+(b!=null?' done':'')+'" href="#bothu-'+(i+1)+'"><span class="no">'+(i+1)+'</span><span class="tx"><b>'+esc(e.t)+'</b><small>'+e.r.map(function(r){return r.r+(r.v?"/"+r.v:"")}).join(" · ")+(b!=null?' · câu đố '+b+'%':'')+'</small></span><span class="gl">'+esc(e.r[0].r)+'</span></a>'});
 h+='</div><p class="note">Một số câu chuyện là mẹo nhớ để dễ hình dung, không phải lúc nào cũng là nguồn gốc chữ chính xác.</p>';
 root.innerHTML=h;window.scrollTo(0,0)}
