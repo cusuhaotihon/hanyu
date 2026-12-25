@@ -1466,6 +1466,23 @@ button>svg,.btn>svg,.btn-or>svg{flex:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fcb{background:repeating-linear-gradient(45deg,#8a4a5c 0 10px,#9a5668 10px 20px)}:root:not([data-theme="light"]) .fcx{background:#3d332e}:root:not([data-theme="light"]) .fcm{background:#3a332c;color:#f6b8c8}}
 @media (max-width:640px){.fcg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fct{font-size:.62rem;top:6px;left:8px}.fcp{font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){.fci{transition:none}.fcd.glow .fci,.fcd.glow .fcx,.fcd.bad .fci{animation:none}}
+/* Ô tích và nút chọn đồng bộ với thiết kế */
+input[type="checkbox"],input[type="radio"]{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:22px;height:22px;margin:0;border:2px solid #2d2a20;border-radius:7px;background:var(--card);box-shadow:0 2px 0 #2d2a20;display:inline-grid;place-content:center;vertical-align:middle;cursor:pointer;transition:background .15s,transform .12s,box-shadow .12s}
+input[type="radio"]{border-radius:50%}
+input[type="checkbox"]::after{content:"";width:12px;height:12px;transform:scale(0);transition:transform .15s cubic-bezier(.3,.7,.3,1.5);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.6 2.6L10 3.4' fill='none' stroke='%232d2a20' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input[type="radio"]::after{content:"";width:10px;height:10px;border-radius:50%;background:#2d2a20;transform:scale(0);transition:transform .15s cubic-bezier(.3,.7,.3,1.5)}
+input[type="checkbox"]:checked,input[type="radio"]:checked{background:var(--btn,#f5a83a)}
+input[type="checkbox"]:checked::after,input[type="radio"]:checked::after{transform:scale(1)}
+input[type="checkbox"]:hover,input[type="radio"]:hover{background:var(--tint,#fbefc7)}
+input[type="checkbox"]:checked:hover,input[type="radio"]:checked:hover{background:var(--btn,#f5a83a);filter:brightness(1.05)}
+input[type="checkbox"]:active,input[type="radio"]:active{transform:translateY(2px);box-shadow:0 0 0 #2d2a20}
+input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+input[type="checkbox"]:disabled,input[type="radio"]:disabled{opacity:.5;cursor:not-allowed}
+:root[data-theme="dark"] input[type="checkbox"],:root[data-theme="dark"] input[type="radio"]{border-color:#d8cfc0;box-shadow:0 2px 0 #14120e;background:#52453e}
+:root[data-theme="dark"] input[type="checkbox"]:checked,:root[data-theme="dark"] input[type="radio"]:checked{background:var(--btn,#f5a83a);border-color:#f5a83a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) input[type="checkbox"],:root:not([data-theme="light"]) input[type="radio"]{border-color:#d8cfc0;background:#52453e}:root:not([data-theme="light"]) input[type="checkbox"]:checked,:root:not([data-theme="light"]) input[type="radio"]:checked{background:#f5a83a;border-color:#f5a83a}}
+.gty:has(input:checked),.lpi:has(input:checked){border-color:var(--btn,#f5a83a);background:var(--tint,#fbefc7)}
+:root[data-theme="dark"] .gty:has(input:checked),:root[data-theme="dark"] .lpi:has(input:checked){background:#6a4f33!important;border-color:#f5a83a!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <main id="app"><p class="muted">Đang tải bài học…</p></main>
