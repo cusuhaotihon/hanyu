@@ -858,6 +858,86 @@ button .ic+span,a .ic+span{vertical-align:middle}
 .btmap .btep .gl{position:absolute;right:10px;top:8px;font-size:2.6rem;line-height:1;opacity:.9;z-index:0}
 @media (max-width:1180px){.btmap{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .btmap .btep .tx b,.btmap .btep .tx small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}.btmap .btep .tx b{padding-right:44px}
+
+/* ===== Chế độ tối: thẻ tách khỏi nền ===== */
+:root[data-theme="dark"]{--bg:#15110f;--fg:#f3eae2;--muted:#b9aca3;--card:#27201d;--cream:#2c2420;--ink:#e8dcd2;--fur:#c9667f;--edge:#6b5b53;--line:#4a3e38;--p1:#1e2c45;--p2:#2b2446;--p3:#46291c;--p4:#17362a;--p5:#45202f;--p6:#153a40;--p1x:#2f4a78;--p2x:#47397c;--p3x:#703d23;--p4x:#22603f;--p5x:#72304a;--p6x:#1d626b;--p1h:#2a4066;--p2h:#3d3169;--p3h:#5e331e;--p4h:#1d4f37;--p5h:#5f2a3e;--p6h:#1a525a;--soft:#3a2c31;--tint:#4a2f37;--roset:#4a2f37;--rosed:#f4a3b8}
+:root[data-theme="dark"] body{background-color:var(--bg)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] #app>header,:root[data-theme="dark"] .pc,:root[data-theme="dark"] .lvc,:root[data-theme="dark"] .lcard,:root[data-theme="dark"] .btep,:root[data-theme="dark"] .uit,:root[data-theme="dark"] .segtabs,:root[data-theme="dark"] .sp,:root[data-theme="dark"] .gsp,:root[data-theme="dark"] select,:root[data-theme="dark"] input,:root[data-theme="dark"] textarea{border-color:#8f7f75!important}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] #app>header{background-color:var(--card)!important}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] #app>header,:root[data-theme="dark"] .pc,:root[data-theme="dark"] .lvc,:root[data-theme="dark"] .lcard{box-shadow:0 5px 0 #000!important}
+:root[data-theme="dark"] header.hello.greet{background:linear-gradient(135deg,#2c2420 0%,#3a2630 60%,#4a2737 100%)!important}
+:root[data-theme="dark"] section.att.card{background:linear-gradient(135deg,#2a221f,#3a2a22)!important}
+:root[data-theme="dark"] .rkh{background:linear-gradient(135deg,#3a3020,#4a2737)!important}
+:root[data-theme="dark"] .btgate,:root[data-theme="dark"] .nag{background:linear-gradient(135deg,#4a2737,#3a3020)!important}
+:root[data-theme="dark"] .rkmini{background:linear-gradient(135deg,#3a3020,#27201d)!important}
+:root[data-theme="dark"] .greet .gch{background:#3a3020!important;border-color:#8a6d3b!important}
+:root[data-theme="dark"] .greet .gch small{color:#e8cf9a!important}
+:root[data-theme="dark"] .greet .gzh .zh{color:#f4a3b8!important}
+:root[data-theme="dark"] .att .dcard,:root[data-theme="dark"] .lno,:root[data-theme="dark"] .lvc .lvn,:root[data-theme="dark"] .btgate .gt,:root[data-theme="dark"] .sp,:root[data-theme="dark"] .gsp,:root[data-theme="dark"] .plan .pi,:root[data-theme="dark"] .stack .pi,:root[data-theme="dark"] .btch,:root[data-theme="dark"] .ach .a,:root[data-theme="dark"] .lvls li,:root[data-theme="dark"] .tocl a,:root[data-theme="dark"] .rklist li.me,:root[data-theme="dark"] .podium .pd{background-color:#322925!important;color:var(--fg)}
+:root[data-theme="dark"] .podium .p1{background:linear-gradient(#4a3a14,#6b5214)!important}
+:root[data-theme="dark"] .podium .p2{background:linear-gradient(#2e3140,#3b3f52)!important}
+:root[data-theme="dark"] .podium .p3{background:linear-gradient(#3e2a1e,#583a26)!important}
+:root[data-theme="dark"] .lvc b,:root[data-theme="dark"] .lcard .ltx .lz,:root[data-theme="dark"] .pc h3,:root[data-theme="dark"] .pc b,:root[data-theme="dark"] .uit b{color:var(--fg)!important}
+:root[data-theme="dark"] .lvc small,:root[data-theme="dark"] .ltx .lv,:root[data-theme="dark"] .ltx .lp,:root[data-theme="dark"] .muted{color:var(--muted)!important}
+:root[data-theme="dark"] .rktabs button,:root[data-theme="dark"] .rkper button,:root[data-theme="dark"] .segtabs a{background:#322925;color:var(--fg);box-shadow:0 3px 0 #000}
+:root[data-theme="dark"] .rktabs button[aria-selected=true],:root[data-theme="dark"] .segtabs a[aria-current="true"]{background:#f3eae2!important;color:#1a1513!important}
+:root[data-theme="dark"] .rkper button[aria-selected=true]{background:#c9667f!important;color:#fff!important}
+:root[data-theme="dark"] .bar2 select,:root[data-theme="dark"] .bar2 input,:root[data-theme="dark"] #lvsel,:root[data-theme="dark"] select,:root[data-theme="dark"] input[type=text],:root[data-theme="dark"] input[type=email],:root[data-theme="dark"] input[type=password],:root[data-theme="dark"] input[type=search],:root[data-theme="dark"] textarea{background:#322925!important;color:var(--fg)!important}
+:root[data-theme="dark"] .meoguide .mgtx{background:#2c2420!important;color:var(--fg)!important;border-color:#8f7f75!important;box-shadow:0 3px 0 #000!important}
+:root[data-theme="dark"] .xtools .xlang,:root[data-theme="dark"] .xtools .xsnd{background:#322925!important;color:var(--fg)!important}
+:root[data-theme="dark"] .coinpop{background:#4a3a14;color:#ffe39b;border-color:#e8dcd2}
+:root[data-theme="dark"] .uit.done{background:#1e3a2a!important}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#15110f;--fg:#f3eae2;--muted:#b9aca3;--card:#27201d;--cream:#2c2420;--ink:#e8dcd2;--fur:#c9667f;--edge:#6b5b53;--line:#4a3e38;--p1:#1e2c45;--p2:#2b2446;--p3:#46291c;--p4:#17362a;--p5:#45202f;--p6:#153a40;--p1x:#2f4a78;--p2x:#47397c;--p3x:#703d23;--p4x:#22603f;--p5x:#72304a;--p6x:#1d626b;--p1h:#2a4066;--p2h:#3d3169;--p3h:#5e331e;--p4h:#1d4f37;--p5h:#5f2a3e;--p6h:#1a525a;--soft:#3a2c31;--tint:#4a2f37;--roset:#4a2f37;--rosed:#f4a3b8}
+:root:not([data-theme="light"]) body{background-color:var(--bg)}
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) #app>header,:root:not([data-theme="light"]) .pc,:root:not([data-theme="light"]) .lvc,:root:not([data-theme="light"]) .lcard,:root:not([data-theme="light"]) .btep,:root:not([data-theme="light"]) .uit,:root:not([data-theme="light"]) .segtabs,:root:not([data-theme="light"]) .sp,:root:not([data-theme="light"]) .gsp,:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) textarea{border-color:#8f7f75!important}
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) #app>header{background-color:var(--card)!important}
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) #app>header,:root:not([data-theme="light"]) .pc,:root:not([data-theme="light"]) .lvc,:root:not([data-theme="light"]) .lcard{box-shadow:0 5px 0 #000!important}
+:root:not([data-theme="light"]) header.hello.greet{background:linear-gradient(135deg,#2c2420 0%,#3a2630 60%,#4a2737 100%)!important}
+:root:not([data-theme="light"]) section.att.card{background:linear-gradient(135deg,#2a221f,#3a2a22)!important}
+:root:not([data-theme="light"]) .rkh{background:linear-gradient(135deg,#3a3020,#4a2737)!important}
+:root:not([data-theme="light"]) .btgate,:root:not([data-theme="light"]) .nag{background:linear-gradient(135deg,#4a2737,#3a3020)!important}
+:root:not([data-theme="light"]) .rkmini{background:linear-gradient(135deg,#3a3020,#27201d)!important}
+:root:not([data-theme="light"]) .greet .gch{background:#3a3020!important;border-color:#8a6d3b!important}
+:root:not([data-theme="light"]) .greet .gch small{color:#e8cf9a!important}
+:root:not([data-theme="light"]) .greet .gzh .zh{color:#f4a3b8!important}
+:root:not([data-theme="light"]) .att .dcard,:root:not([data-theme="light"]) .lno,:root:not([data-theme="light"]) .lvc .lvn,:root:not([data-theme="light"]) .btgate .gt,:root:not([data-theme="light"]) .sp,:root:not([data-theme="light"]) .gsp,:root:not([data-theme="light"]) .plan .pi,:root:not([data-theme="light"]) .stack .pi,:root:not([data-theme="light"]) .btch,:root:not([data-theme="light"]) .ach .a,:root:not([data-theme="light"]) .lvls li,:root:not([data-theme="light"]) .tocl a,:root:not([data-theme="light"]) .rklist li.me,:root:not([data-theme="light"]) .podium .pd{background-color:#322925!important;color:var(--fg)}
+:root:not([data-theme="light"]) .podium .p1{background:linear-gradient(#4a3a14,#6b5214)!important}
+:root:not([data-theme="light"]) .podium .p2{background:linear-gradient(#2e3140,#3b3f52)!important}
+:root:not([data-theme="light"]) .podium .p3{background:linear-gradient(#3e2a1e,#583a26)!important}
+:root:not([data-theme="light"]) .lvc b,:root:not([data-theme="light"]) .lcard .ltx .lz,:root:not([data-theme="light"]) .pc h3,:root:not([data-theme="light"]) .pc b,:root:not([data-theme="light"]) .uit b{color:var(--fg)!important}
+:root:not([data-theme="light"]) .lvc small,:root:not([data-theme="light"]) .ltx .lv,:root:not([data-theme="light"]) .ltx .lp,:root:not([data-theme="light"]) .muted{color:var(--muted)!important}
+:root:not([data-theme="light"]) .rktabs button,:root:not([data-theme="light"]) .rkper button,:root:not([data-theme="light"]) .segtabs a{background:#322925;color:var(--fg);box-shadow:0 3px 0 #000}
+:root:not([data-theme="light"]) .rktabs button[aria-selected=true],:root:not([data-theme="light"]) .segtabs a[aria-current="true"]{background:#f3eae2!important;color:#1a1513!important}
+:root:not([data-theme="light"]) .rkper button[aria-selected=true]{background:#c9667f!important;color:#fff!important}
+:root:not([data-theme="light"]) .bar2 select,:root:not([data-theme="light"]) .bar2 input,:root:not([data-theme="light"]) #lvsel,:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input[type=text],:root:not([data-theme="light"]) input[type=email],:root:not([data-theme="light"]) input[type=password],:root:not([data-theme="light"]) input[type=search],:root:not([data-theme="light"]) textarea{background:#322925!important;color:var(--fg)!important}
+:root:not([data-theme="light"]) .meoguide .mgtx{background:#2c2420!important;color:var(--fg)!important;border-color:#8f7f75!important;box-shadow:0 3px 0 #000!important}
+:root:not([data-theme="light"]) .xtools .xlang,:root:not([data-theme="light"]) .xtools .xsnd{background:#322925!important;color:var(--fg)!important}
+:root:not([data-theme="light"]) .coinpop{background:#4a3a14;color:#ffe39b;border-color:#e8dcd2}
+:root:not([data-theme="light"]) .uit.done{background:#1e3a2a!important}
+}
+
+/* ===== Nút ngôn ngữ, âm thanh ===== */
+.xtools{display:flex;gap:8px;align-items:center;margin:6px 4px 10px}
+.xtools .xlang{flex:1;display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--edge);border-radius:12px;padding:4px 8px;min-width:0}
+.xtools .xlang span{line-height:1}
+.xtools select{flex:1;border:0!important;background:transparent!important;font:inherit;font-weight:700;color:var(--fg);padding:4px 0;cursor:pointer;min-width:0;box-shadow:none!important}
+.xtools .xsnd{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--edge);background:var(--card);display:grid;place-items:center;font-size:1rem;cursor:pointer;flex:none;color:var(--rosed);padding:0}
+.xtools .xsnd svg{width:18px;height:18px}
+/* ===== Lời dẫn của mèo ===== */
+.meoguide{display:flex;align-items:center;gap:14px;margin:14px 0 18px}
+.meoguide .mgcat{flex:none;width:58px;height:58px;display:grid;place-items:center}
+.meoguide .mgtx{position:relative;margin:0;flex:1;background:#fffdf7;border:2px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;font-size:.95rem;line-height:1.45;box-shadow:0 3px 0 var(--ink)}
+.meoguide .mgtx::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:inherit;border-left:2px solid currentColor;border-bottom:2px solid currentColor;color:var(--ink);transform:translateY(-50%) rotate(45deg)}
+/* ===== Khoảng cách và căn giữa ===== */
+#app .card+.card,#app section+section{margin-top:16px}
+.btrad+.btrad{margin-top:16px}
+.chip,.pill,.tag,.badge,.no,.rn,.rkn,.phn,.lno,.lvn,.bn,.podium .st{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button,.btn,.btn-or,.btn-gr,a.btn{align-items:center;justify-content:center;gap:.45em;text-align:center;vertical-align:middle}
+button:not(.pc):not(.lcard):not(.lvc):not(.card),a.btn,a.btn-or,a.btn-gr{display:inline-flex}
+button>svg,.btn>svg,.btn-or>svg{flex:none}
+#side a[data-k]{display:flex;align-items:center;gap:10px}
+.opt-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <main id="app"><p class="muted">Đang tải bài học…</p></main>
@@ -1564,13 +1644,157 @@ function nagWire(root){var b=(root||document).querySelector("#nag #lkGo");if(b)b
 
 /* Tiếng "keng" khi nhận vàng */
 var GOLDSEEN=typeof WeakMap!=="undefined"?new WeakMap():null,ACX=null;
-function coinChime(n){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ACX=ACX||new C();if(ACX.state==="suspended")ACX.resume();var t=ACX.currentTime,reps=n>=15?3:2;
+function coinChime(n){if(!xSnd())return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ACX=ACX||new C();if(ACX.state==="suspended")ACX.resume();var t=ACX.currentTime,reps=n>=15?3:2;
 for(var k=0;k<reps;k++){[1318.5,1975.5].forEach(function(f,j){var o=ACX.createOscillator(),g=ACX.createGain();o.type="triangle";o.frequency.value=f*(1+k*0.06);var st=t+k*0.11+j*0.07;
 g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(0.22,st+0.01);g.gain.exponentialRampToValueAtTime(0.0001,st+0.35);o.connect(g);g.connect(ACX.destination);o.start(st);o.stop(st+0.4)})}}catch(e){}}
 function coinPop(n){try{var d=document.createElement("div");d.className="coinpop";d.innerHTML='<span>🪙</span> +'+n+' vàng';document.body.appendChild(d);setTimeout(function(){d.remove()},1400)}catch(e){}}
 (function(){if(!GOLDSEEN)return;var _sd=stDef,_se=saveExtra;
 stDef=function(){var r=_sd.apply(this,arguments);if(window.ST&&false){}try{if(ST&&!GOLDSEEN.has(ST))GOLDSEEN.set(ST,ST.gold||0)}catch(e){}return r};
 saveExtra=function(){try{if(ST){var prev=GOLDSEEN.has(ST)?GOLDSEEN.get(ST):null,now=ST.gold||0;if(prev!=null&&now>prev){coinChime(now-prev);coinPop(now-prev)}GOLDSEEN.set(ST,now)}}catch(e){}return _se.apply(this,arguments)}})();
+
+/* ===== Ngôn ngữ giao diện (Tiếng Việt / English / 中文), lời dẫn của mèo, âm thanh chào ===== */
+var XL=(function(){try{return localStorage.getItem("xm-lang")||"vi"}catch(e){return "vi"}})();
+function xSnd(){try{return localStorage.getItem("xm-snd")!=="0"}catch(e){return true}}
+/* Bảng dịch: tiếng Việt → [English, 中文] */
+var XT={
+"Trang chủ":["Home","首页"],"Lộ trình":["Roadmap","学习路线"],"Bài học":["Lessons","课程"],"Luyện kỹ năng":["Practice skills","技能练习"],
+"Luyện từ vựng":["Vocabulary","词汇练习"],"Luyện ngữ pháp":["Grammar","语法练习"],"Đọc & dịch":["Read & translate","阅读与翻译"],"Luyện phát âm":["Pronunciation","发音练习"],
+"Học qua gõ câu":["Type sentences","打字学句子"],"Hội thoại":["Dialogues","对话"],"Luyện chữ":["Writing","写汉字"],"Bộ thủ · Làng Chữ":["Radicals · Character Village","部首 · 汉字村"],
+"Học tổng hợp":["Mixed review","综合学习"],"Từ điển":["Dictionary","词典"],"Cửa hàng":["Shop","商店"],"Ôn từ đến hạn":["Due reviews","到期复习"],"Phòng chơi":["Game room","游戏室"],
+"Thử thách hôm nay":["Today's challenge","今日挑战"],"Bảng xếp hạng":["Leaderboard","排行榜"],"Nhật ký":["Journal","日记"],"Nhật ký học tập":["Study journal","学习日记"],
+"Luyện":["Practice","练习"],"Học":["Learn","学习"],"Ôn từ":["Review","复习"],"Từ vựng":["Vocabulary","词汇"],"Ngữ pháp":["Grammar","语法"],"Cấp độ":["Level","级别"],"Tất cả":["All","全部"],
+"Hôm nay học gì?":["What shall we learn today?","今天学什么？"],"Gõ câu":["Type it","打句子"],"Phát âm":["Pronunciation","发音"],"Giao tiếp":["Conversation","交际"],
+"Học từ mới, ôn khi sắp quên":["Learn new words, review before you forget","学新词，快忘时复习"],"Học từng điểm, chắc từng cấp":["Point by point, level by level","逐点学习，稳步升级"],
+"Gõ lại câu mẫu, sai đâu sửa đó":["Retype model sentences, fix as you go","重打例句，错了就改"],"Dịch từng câu, có chấm điểm":["Translate sentence by sentence, with scoring","逐句翻译，自动评分"],
+"Thanh điệu, thanh mẫu, vận mẫu":["Tones, initials, finals","声调、声母、韵母"],"Nghe, nhại theo, đóng vai từng câu":["Listen, shadow, role-play","听、跟读、角色扮演"],
+"THẺ LẬT":["FLASHCARDS","翻卡"],"SONG NGỮ":["BILINGUAL","双语"],"NHẬP VAI":["ROLE-PLAY","角色扮演"],
+"Điểm danh":["Check in","签到"],"Chuỗi mới":["New streak","新连续"],"Chuỗi điểm danh":["Check-in streak","连续签到"],"Kế hoạch hôm nay":["Today's plan","今日计划"],
+"Nhiệm vụ tuần":["Weekly quests","每周任务"],"Bảng xếp hạng tuần":["Weekly leaderboard","每周排行榜"],"Bài tiếp theo":["Next lesson","下一课"],"Học tiếp":["Continue","继续学习"],
+"Hành trình":["Journey","旅程"],"Kiến thức":["Knowledge","知识"],"Sửa":["Edit","修改"],"Làm bài tổng hợp":["Take mixed test","综合测试"],"Kiểm tra lên cấp":["Level-up check","升级测试"],
+"Mục tiêu:":["Goal:","目标："],"Ôn nhiều chương":["Review several chapters","多章复习"],"mục đã học":["items done","已学项目"],"Chương sau →":["Next chapter →","下一章 →"],"← Chương trước":["← Previous chapter","← 上一章"],
+"Từ đã lưu":["Saved words","收藏的词"],"Từ ngẫu nhiên":["Random word","随机词"],"Từ khác":["Another word","换一个"],"Danh sách từ vựng":["Word lists","词汇表"],
+"Phạm vi":["Scope","范围"],"Tất cả từ":["All words","所有词"],"Thẻ nhớ":["Flashcards","记忆卡"],"Chỉ từ chưa nhớ":["Only unknown words","只看没记住的"],"Tập viết":["Writing practice","练写"],
+"Chọn nghĩa":["Pick the meaning","选意思"],"Viết tự do":["Free writing","自由书写"],"Chậm":["Slow","慢"],"Nhanh":["Fast","快"],"Cần luyện thêm":["Needs practice","需要多练"],
+"Xem thứ tự nét":["Stroke order","看笔顺"],"Tập theo nét":["Trace strokes","描笔画"],"Từng nét":["Step by step","逐笔"],"Cách viết":["How to write","写法"],
+"Bắt đầu":["Start","开始"],"Bắt đầu 10 câu":["Start 10 questions","开始10题"],"Tiếp tục ›":["Continue ›","继续 ›"],"Kiểm tra":["Check","检查"],"Tiếp":["Next","下一个"],
+"Theo bài":["By lesson","按课"],"Tất cả bài":["All lessons","全部课"],"Số câu":["Questions","题数"],"Tuần này":["This week","本周"],"Tổng XP":["Total XP","总经验"],"Chuỗi ngày":["Streak","连续天数"],
+"Mọi người":["Everyone","所有人"],"Trên máy này":["This device","本设备"],"Bạn":["You","你"],"Thuần thục":["Mastered","熟练"],"Chưa học":["Not started","未学"],"Đã nắm":["Got it","已掌握"],
+"Bậc hiện tại của bạn":["Your current level","你当前的等级"],"Ôn nhanh":["Quick review","快速复习"],"Luyện tập nhiều dạng":["Varied practice","多种练习"],"Mục tiếp theo →":["Next item →","下一项 →"],
+"Ôn tập":["Review","复习"],"Chơi game":["Play a game","玩游戏"],"Học xong một lượt":["Finished once","学完一遍"],"Đọc từ mới":["New words","读生词"],"Luyện tập":["Practice","练习"],
+"Về từ vựng":["About the word","关于词汇"],"Dễ nhầm":["Easily confused","易混"],"Quy tắc":["Rule","规则"],"Điểm nhấn":["Key point","重点"],"Che nghĩa":["Hide meaning","遮住意思"],
+"Tôi đã học xong từ vựng":["I've finished the vocabulary","我学完词汇了"],"Kho từ của bạn":["Your word bank","你的词库"],"Từ hay nhầm":["Commonly mixed-up words","常错词"],
+"Người mới":["Beginner","新手"],"Học giao tiếp":["Conversation","学交际"],"Luyện đọc & dịch":["Reading & translation","阅读与翻译"],"Nghe trước, gõ sau":["Listen first, type after","先听后打"],
+"Bốn thanh điệu":["Four tones","四个声调"],"Cửa hàng vàng":["Gold shop","金币商店"],"Thẻ XP gấp đôi":["Double XP card","双倍经验卡"],"Đua tốc độ":["Speed race","速度赛"],
+"Ẩn tôi khỏi bảng xếp hạng chung":["Hide me from the public leaderboard","不在公共排行榜显示我"],"Làm mới":["Refresh","刷新"],
+"8 khu phố của Làng Chữ":["8 neighbourhoods of Character Village","汉字村的8个街区"],"Vào cổng ›":["Enter ›","进门 ›"],"Bắt đầu từ đây · Tập 0":["Start here · Episode 0","从这里开始 · 第0集"],
+"Cổng làng: chữ được tạo ra thế nào?":["Village gate: how are characters made?","村口：汉字是怎么造出来的？"],"← Luyện":["← Practice","← 练习"],"← Trang chủ":["← Home","← 首页"],
+"← Luyện chữ":["← Writing","← 写汉字"],"← Làng Chữ":["← Character Village","← 汉字村"],"← Từ vựng":["← Vocabulary","← 词汇"],"← Danh sách bài":["← Lesson list","← 课程列表"],"← Thoát":["← Exit","← 退出"],
+"Đăng nhập":["Sign in","登录"],"Đăng ký":["Sign up","注册"],"Đăng xuất":["Sign out","退出登录"],"Tiếp tục với Google":["Continue with Google","使用 Google 继续"],"Quên mật khẩu?":["Forgot password?","忘记密码？"],
+"Mật khẩu":["Password","密码"],"Nhập lại mật khẩu":["Repeat password","再次输入密码"],"Tạo tài khoản":["Create account","创建账号"],"Cài đặt":["Settings","设置"],"Cài đặt tài khoản":["Account settings","账号设置"],
+"Thông báo":["Notifications","通知"],"Hộp thư":["Inbox","收件箱"],"Đóng":["Close","关闭"],"Lưu":["Save","保存"],"Huỷ":["Cancel","取消"],"Hủy":["Cancel","取消"],
+"Từ vựng HSK 1":["HSK 1 vocabulary","HSK 1 词汇"],"Bài khóa":["Text","课文"],"Bài tập chương":["Chapter exercises","章节练习"],"Nghe cả bài":["Play all","全文朗读"],
+"Pinyin":["Pinyin","拼音"],"Dịch":["Translation","翻译"],"Lưu tài khoản lên mạng":["Save your account online","把账号保存到网上"],"Gắn email":["Link email","绑定邮箱"],
+"Chế độ tối":["Dark mode","深色模式"],"Chế độ sáng":["Light mode","浅色模式"],"Ngôn ngữ":["Language","语言"],"Âm thanh":["Sound","声音"]
+};
+var XRX=[ /* mẫu có số */
+[/^Chương (\d+)$/,["Chapter $1","第$1章"]],[/^Chương (\d+)\/(\d+) · HSK (\d)$/,["Chapter $1/$2 · HSK $3","第$1/$2章 · HSK $3"]],[/^Cấp (\d+)$/,["Level $1","$1级"]],
+[/^(\d+) từ$/,["$1 words","$1个词"]],[/^Xong (\d+)\/(\d+) chương$/,["$1/$2 chapters done","已完成$1/$2章"]],[/^(\d+)\/(\d+) bài đã học$/,["$1/$2 lessons done","已学$1/$2课"]],
+[/^Tập (\d+)$/,["Episode $1","第$1集"]],[/^Tập (\d+)\/(\d+)$/,["Episode $1/$2","第$1/$2集"]],[/^Bộ (\d+)\/(\d+)$/,["Radical $1/$2","部首$1/$2"]],[/^Từ vựng (\d+)$/,["Vocabulary $1","词汇$1"]],
+[/^Ngữ pháp (\d+)$/,["Grammar $1","语法$1"]],[/^Bài khóa (\d+)$/,["Text $1","课文$1"]],[/^Người mới · (\d+) XP$/,["Beginner · $1 XP","新手 · $1 经验"]],[/^Mục lục HSK (\d)\.$/,["HSK $1 contents","HSK $1 目录"]],
+[/^Từ vựng HSK (\d)$/,["HSK $1 vocabulary","HSK $1 词汇"]],[/^HSK (\d) · Bài (\d+)$/,["HSK $1 · Lesson $2","HSK $1 · 第$2课"]],[/^Hôm nay cần ôn: (\d+) từ$/,["Due today: $1 words","今天要复习：$1个词"]],
+[/^(\d+) câu$/,["$1 questions","$1题"]],[/^Tập (\d+) →$/,["Episode $1 →","第$1集 →"]],[/^Sang Tập (\d+) →$/,["Go to episode $1 →","进入第$1集 →"]]
+];
+function xT(s){if(XL==="vi"||!s)return null;var k=XL==="en"?0:1,t=s.trim();if(!t)return null;var v=XT[t];if(v)return s.replace(t,v[k]);
+for(var i=0;i<XRX.length;i++){var m=XRX[i][0].exec(t);if(m)return s.replace(t,t.replace(XRX[i][0],XRX[i][1][k]))}return null}
+
+var XT2={
+"Buổi sáng là lúc nhớ từ mới tốt nhất. Học 10 từ trước khi bận rộn nhé!":["Mornings are the best time to memorise. Learn 10 words before the day gets busy!","早上记单词最好。忙起来之前先学10个词吧！"],
+"Nghỉ trưa 5 phút ôn từ đến hạn là vừa đẹp.":["Five minutes of reviews at lunch is just right.","午休时花5分钟复习刚刚好。"],
+"Chiều rồi, luyện nói vài câu giao tiếp cho tỉnh táo nào.":["Afternoon already — practise a few dialogue lines to wake up!","下午了，练几句对话提提神吧。"],
+"Tối nay đọc một bài khóa ngắn rồi đi ngủ, não sẽ ghi nhớ trong lúc ngủ đó.":["Read a short text tonight before bed — your brain keeps learning while you sleep.","今晚读一篇短课文再睡，大脑会在睡觉时记住。"],
+"Khuya rồi! Ôn nhanh vài từ rồi đi ngủ nha, mèo canh chuỗi cho bạn.":["It's late! Review a few words and get some sleep — I'll guard your streak.","很晚了！快复习几个词就去睡吧，我帮你守住连续记录。"],
+"Meo~ 欢迎你！Mình là Xiaomaomi, sẽ học cùng bạn mỗi ngày.":["Meow~ 欢迎你! I'm Xiaomaomi, your daily study buddy.","喵~ 欢迎你！我是小猫咪，每天陪你学习。"],
+"Giỏi lắm! Mình cùng học tiếp nhé.":["Great job! Let's keep going.","真棒！我们继续学吧。"],"Gần xong nhiệm vụ rồi, cố lên!":["Almost done with today's tasks — keep it up!","任务快完成了，加油！"],
+"Meo! Hôm nay chưa điểm danh đó nha.":["Meow! You haven't checked in today.","喵！今天还没签到哦。"],
+"Chào mừng bạn đến với Xiaomaomi 小猫咪! Bắt đầu từ HSK 1 · Bài 1 là đẹp nhất.":["Welcome to Xiaomaomi 小猫咪! HSK 1 · Lesson 1 is the perfect place to start.","欢迎来到小猫咪！从HSK 1 · 第1课开始最合适。"],
+"Cố lên!":["Keep going!","加油！"],"Bạn giỏi thật!":["You're amazing!","你真棒！"],"Cứ từ từ thôi.":["Take it slow.","慢慢来。"],"Mỗi ngày tiến bộ một chút.":["A little progress every day.","每天进步一点点。"],
+"Học làm mình vui.":["Learning makes me happy.","学习使我快乐。"],"Kiên trì là chiến thắng!":["Persistence wins!","坚持就是胜利！"],"Bạn làm được mà!":["You can do it!","你可以的！"],
+"Nên làm khi đã học từ 80% các bài. Bài tổng hợp ôn xen kẽ cả cấp.":["Best taken after finishing 80% of lessons. The mixed test reviews the whole level.","建议学完80%的课再做。综合测试会复习整个级别。"],
+"Thứ hai":["Monday","星期一"],"Thứ ba":["Tuesday","星期二"],"Thứ tư":["Wednesday","星期三"],"Thứ năm":["Thursday","星期四"],"Thứ sáu":["Friday","星期五"],"Thứ bảy":["Saturday","星期六"],"Chủ nhật":["Sunday","星期日"],
+"T2":["Mon","一"],"T3":["Tue","二"],"T4":["Wed","三"],"T5":["Thu","四"],"T6":["Fri","五"],"T7":["Sat","六"],"CN":["Sun","日"]
+};
+for(var _k in XT2)XT[_k]=XT2[_k];
+var GRP={"Chào buổi sáng":["Good morning","早上好"],"Chào buổi trưa":["Good afternoon","中午好"],"Chào buổi chiều":["Good afternoon","下午好"],"Chào buổi tối":["Good evening","晚上好"],"Vẫn chưa ngủ à?":["Still awake?","还没睡吗？"],"Chào mừng":["Welcome","欢迎"]};
+XRX.push([/^Tháng (\d+)$/,["Month $1","$1月"]]);
+XRX.push([/^Còn khoảng ([\d.]+) giờ \(ước (\d+) phút một bài\)$/,["About $1 hours left (≈$2 min per lesson)","还需约$1小时（每课约$2分钟）"]]);
+XRX.push([/^(\d+) phút mỗi ngày · (\d+) ngày mỗi tuần$/,["$1 min a day · $2 days a week","每天$1分钟 · 每周$2天"]]);
+XRX.push([/^Khoảng (\d+) ngày nữa xong HSK (\d) \(([\d/]+)\)$/,["About $1 days to finish HSK $2 ($3)","大约$1天后学完HSK $2（$3）"]]);
+XRX.push([/^Hôm nay bạn đã được (\d+) XP\. (.*)$/,["You've earned $1 XP today.","今天你已获得$1经验。"]]);
+XRX.push([/^Hôm qua bạn được (\d+) XP\. (.*)$/,["You earned $1 XP yesterday.","昨天你获得了$1经验。"]]);
+XRX.push([/^Chuỗi (\d+) ngày rồi đó, tuyệt quá!$/,["A $1-day streak — awesome!","连续$1天了，太棒了！"]]);
+var _xT=xT;xT=function(s){var r=_xT(s);if(r!=null||XL==="vi"||!s)return r;var t=s.trim(),k=XL==="en"?0:1,m=/^(Chào buổi sáng|Chào buổi trưa|Chào buổi chiều|Chào buổi tối|Vẫn chưa ngủ à\?|Chào mừng), (.+)!$/.exec(t);if(m)return s.replace(t,GRP[m[1]][k]+(k?"，":", ")+m[2]+"!");return null};
+
+var XBUSY=false;
+function xApply(root){if(!root)return;XBUSY=true;try{
+var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))continue;
+var base=n.__vi!=null?n.__vi:n.nodeValue;if(XL==="vi"){if(n.__vi!=null&&n.nodeValue!==n.__vi)n.nodeValue=n.__vi;continue}
+var r=xT(base);if(r!=null){if(n.__vi==null)n.__vi=base;if(n.nodeValue!==r)n.nodeValue=r}else if(n.__vi!=null&&n.nodeValue!==n.__vi)n.nodeValue=n.__vi}
+var els=root.querySelectorAll?root.querySelectorAll("[placeholder],[aria-label],[title]"):[];
+[].forEach.call(els,function(e){["placeholder","aria-label","title"].forEach(function(a){if(!e.hasAttribute(a))return;e.__va=e.__va||{};var b=e.__va[a]!=null?e.__va[a]:e.getAttribute(a);var r=xT(b);if(XL==="vi"||r==null){if(e.__va[a]!=null)e.setAttribute(a,e.__va[a])}else{e.__va[a]=b;e.setAttribute(a,r)}})});
+}catch(e){}XBUSY=false}
+var XMO=null;
+function xWatch(){if(XMO||!window.MutationObserver)return;XMO=new MutationObserver(function(ms){if(XBUSY)return;ms.forEach(function(m){[].forEach.call(m.addedNodes,function(nd){if(nd.nodeType===1)xApply(nd);else if(nd.nodeType===3&&nd.parentNode)xApply(nd.parentNode)})});xGuide();xTools()});
+XMO.observe(document.body,{childList:true,subtree:true})}
+function xSetLang(l){XL=l;try{localStorage.setItem("xm-lang",l)}catch(e){}document.documentElement.lang=l==="zh"?"zh-CN":l;xApply(document.body);var g=document.querySelector(".meoguide");if(g)g.remove();xGuide();xTools(true)}
+/* nút ngôn ngữ + âm thanh ở thanh bên */
+function xTools(force){var bell=document.querySelector("#side .bell");if(!bell)return;var t=document.getElementById("xtools");if(t&&!force)return;if(t)t.remove();
+t=document.createElement("div");t.id="xtools";t.className="xtools";
+t.innerHTML='<label class="xlang" title="Ngôn ngữ"><span aria-hidden="true">🌐</span><select id="xlangsel" aria-label="Ngôn ngữ"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh">中文</option></select></label><button type="button" id="xsnd" class="xsnd" aria-label="Âm thanh" aria-pressed="'+xSnd()+'">'+(xSnd()?ic("volume"):"🔇")+'</button>';
+var side=document.getElementById("side");var nav=side.querySelector(".snav");if(nav)nav.insertAdjacentElement("beforebegin",t);else side.insertAdjacentElement("afterbegin",t);
+var sel=t.querySelector("select");sel.value=XL;sel.onchange=function(){xSetLang(sel.value)};
+t.querySelector("#xsnd").onclick=function(){var on=!xSnd();try{localStorage.setItem("xm-snd",on?"1":"0")}catch(e){}this.innerHTML=on?ic("volume"):"🔇";this.setAttribute("aria-pressed",on);if(on)meow()};
+xApply(t)}
+/* lời dẫn của mèo cho từng mục */
+var XG={
+lotrinh:["Mỗi chương là một chặng đường nhỏ. Đi hết từng mục, mèo sẽ mở chương tiếp theo cho bạn!","Each chapter is a short leg of the journey. Finish every item and I'll unlock the next chapter!","每一章都是一小段旅程。学完每一项，我就帮你打开下一章！"],
+hoc:["Chọn cấp HSK rồi chọn bài nhé. Bài có dấu tích là bạn đã học xong rồi đó!","Pick an HSK level, then a lesson. Ticked lessons are the ones you've finished!","先选HSK级别，再选课。打勾的就是你学完的课！"],
+tu:["Lật thẻ, nghe phát âm, đánh dấu từ đã nhớ. Từ nào khó cứ bấm ☆ để lưu lại.","Flip the cards, listen, mark what you know. Tap ☆ to save tricky words.","翻卡、听发音、标记记住的词。难的词点☆收藏。"],
+chu:["Chữ Hán viết theo thứ tự nét. Xem mèo viết mẫu trước, rồi tự tay tập theo nhé!","Chinese characters follow a stroke order. Watch me first, then trace it yourself!","汉字要按笔顺写。先看我示范，再自己练！"],
+luyen:["Mỗi ngày luyện một chút, kỹ năng nào cũng lên tay. Hôm nay bạn muốn luyện gì?","A little practice every day goes a long way. What shall we practise today?","每天练一点，技能都会提高。今天想练什么？"],
+on:["Đây là những từ sắp quên. Ôn đúng lúc là nhớ lâu, meo!","These words are about to slip away. Review them now and they'll stick!","这些词快要忘了。及时复习就能记得牢！"],
+docdich:["Đọc câu tiếng Trung rồi gõ nghĩa tiếng Việt. Chỉ cần đúng ý chính là được!","Read the Chinese sentence and type its meaning. Getting the main idea is enough!","读中文句子，写出意思。意思对就行！"],
+gocau:["Nhìn nghĩa rồi gõ lại câu tiếng Trung. Gõ pinyin không dấu cũng được nha.","Look at the meaning and type the Chinese sentence. Toneless pinyin works too.","看意思，打出中文句子。打不带声调的拼音也可以。"],
+pinyin:["Bốn thanh điệu là chìa khóa phát âm. Nghe thật kỹ rồi đọc theo mèo nhé!","The four tones are the key to pronunciation. Listen closely and repeat after me!","四个声调是发音的关键。仔细听，跟我读！"],
+giaotiep:["Vào vai nhân vật và nói chuyện như người bản xứ. Đừng ngại sai nhé!","Step into a role and talk like a native. Don't be afraid of mistakes!","扮演角色，像中国人一样说话。别怕说错！"],
+tonghop:["Trộn đủ dạng bài để ôn tổng hợp. Làm xong mèo thưởng XP cho bạn!","A mix of every exercise type. Finish it and I'll reward you with XP!","各种题型混合复习。做完我给你经验值！"],
+tudien:["Tra bằng chữ Hán, pinyin hay nghĩa tiếng Việt đều được. Mèo tìm giúp bạn!","Search by character, pinyin or meaning. I'll find it for you!","用汉字、拼音或意思都能查。我帮你找！"],
+cuahang:["Đổi vàng lấy vật phẩm hữu ích. Học càng chăm, vàng càng nhiều!","Swap your gold for useful items. The more you study, the more gold you earn!","用金币换有用的道具。学得越勤，金币越多！"],
+phongchoi:["Học mệt thì vào đây chơi một ván. Vừa chơi vừa nhớ từ đó!","Tired? Play a round here. You'll remember words while you play!","学累了就来玩一局。边玩边记词！"],
+thuthach:["Thử thách hôm nay đây! Làm xong được thưởng vàng đó, cố lên!","Here's today's challenge! Finish it for a gold reward. You can do it!","今日挑战来了！完成有金币奖励，加油！"],
+hoso:["Đây là nhật ký học của bạn. Nhìn lại chặng đường đã đi, thấy tự hào chưa nè?","This is your study journal. Look how far you've come!","这是你的学习日记。看看你走了多远，是不是很骄傲？"],
+xephang:["Xem ai học chăm nhất tuần này! Bảng tuần làm mới mỗi thứ Hai.","See who studied hardest this week! The weekly board resets every Monday.","看看这周谁最努力！每周一重新排名。"],
+bai:["Học lần lượt: từ vựng, ngữ pháp, hội thoại rồi làm bài tập nhé.","Go step by step: vocabulary, grammar, dialogue, then exercises.","按顺序学：词汇、语法、对话，再做练习。"],
+muc:["Hoàn thành mục này để lên bậc. Ba bậc là thuần thục rồi đó!","Complete this item to level up. Three levels means mastered!","完成这一项就能升级。三级就是熟练了！"]
+};
+function xGuideKey(h){if(!h)return null;if(/^lotrinh/.test(h)||/^chuong-/.test(h))return "lotrinh";if(/^hoc(\/(bai|nph))?(\/\d)?$/.test(h)||/^hsk\d$/.test(h))return "hoc";if(/^(hoc\/tu|tu\/)/.test(h))return "tu";
+if(/^chu(-|$)/.test(h))return "chu";if(/^bai-\d+$/.test(h))return "bai";if(/^muc-\d+-\d+$/.test(h))return "muc";return XG[h]?h:null}
+function xGuide(){var app=document.getElementById("app");if(!app)return;var h=location.hash.replace("#",""),k=xGuideKey(h);var g=app.querySelector(".meoguide");
+if(!k){if(g)g.remove();return}if(g&&g.getAttribute("data-k")===k)return;if(g)g.remove();if(app.querySelector(".btbubble,.greet,#auth"))return;
+var txt=XG[k][XL==="en"?1:XL==="zh"?2:0],d=document.createElement("div");d.className="meoguide";d.setAttribute("data-k",k);
+d.innerHTML='<span class="mgcat">'+cat("happy",54,(accInfo()||{}).av)+'</span><p class="mgtx">'+esc(txt)+'</p>';
+var hd=app.querySelector(":scope > header")||app.querySelector("header");var top=app.querySelector(":scope > .top");
+XBUSY=true;if(hd)hd.insertAdjacentElement("afterend",d);else if(top)top.insertAdjacentElement("afterend",d);else app.insertBefore(d,app.firstChild);XBUSY=false}
+/* tiếng meo và lời chào khi vào web */
+function meow(){if(!xSnd())return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;ACX=ACX||new C();if(ACX.state==="suspended")ACX.resume();var t=ACX.currentTime,o=ACX.createOscillator(),g=ACX.createGain(),f=ACX.createBiquadFilter(),l=ACX.createOscillator(),lg=ACX.createGain();
+o.type="sawtooth";f.type="lowpass";f.frequency.value=1800;f.Q.value=6;o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(880,t+0.18);o.frequency.exponentialRampToValueAtTime(560,t+0.55);
+l.frequency.value=7;lg.gain.value=18;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.12,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+0.6);
+o.connect(f);f.connect(g);g.connect(ACX.destination);o.start(t);l.start(t);o.stop(t+0.65);l.stop(t+0.65)}catch(e){}}
+var XGREET=false;
+function xGreet(){if(XGREET)return;try{if(sessionStorage.getItem("xm-greeted"))return}catch(e){}if(!xSnd())return;if(!document.querySelector("#app .greet"))return;
+var go=function(){if(XGREET)return;XGREET=true;try{sessionStorage.setItem("xm-greeted","1")}catch(e){}meow();var g=greetOf();setTimeout(function(){try{speak(g.zh+"！欢迎来到小猫咪！")}catch(e){}},650)};
+var act=navigator.userActivation&&navigator.userActivation.hasBeenActive;if(act)go();else{var once=function(){document.removeEventListener("pointerdown",once,true);document.removeEventListener("keydown",once,true);go()};document.addEventListener("pointerdown",once,true);document.addEventListener("keydown",once,true)}}
+(function(){var boot=function(){document.documentElement.lang=XL==="zh"?"zh-CN":XL;xWatch();xApply(document.body);xGuide();xTools();setInterval(function(){xTools();xGuide();xGreet()},1500)};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else setTimeout(boot,0)})();
 
 /* ===== Động cơ luyện tập chung, ôn từ ngắt quãng, thử thách, gõ câu, phát âm, phòng chơi ===== */
 function tl(s){return norm(s).replace(/[^a-z]/g,"")}
