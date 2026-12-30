@@ -1501,6 +1501,19 @@ input[type="checkbox"]:disabled,input[type="radio"]:disabled{opacity:.5;cursor:n
 :root[data-theme="dark"] .ptabs a:hover,:root[data-theme="dark"] .ptabs a[aria-current=true]{background:#7a4d5c!important;color:#fff!important}
 :root[data-theme="dark"] .ptabs{background:#3d332e!important;border-color:#d8cfc0!important;box-shadow:0 4px 0 #14120e!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ptabs a{background:#52453e!important;color:#f6eee4!important}:root:not([data-theme="light"]) .ptabs{background:#3d332e!important}}
+/* Icon thẻ kiểu tem bưu chính: viền răng cưa, nghiêng nhẹ, nằm gọn trong thẻ */
+.pgrid .pc i{position:absolute!important;right:16px!important;bottom:16px!important;top:auto!important;width:78px!important;height:78px!important;border:0!important;border-radius:0!important;background:none!important;display:grid!important;place-items:center;opacity:1!important;font-size:0!important;transform:rotate(6deg)!important;transition:transform .25s cubic-bezier(.3,.7,.3,1.4)!important;filter:drop-shadow(0 3px 0 rgba(43,38,38,.28));z-index:1}
+.pgrid .pc i::before{content:"";position:absolute;inset:0;background:#fffdf6;-webkit-mask:radial-gradient(circle at 50% 50%,#0000 2.6px,#000 3px) -4px -4px/8px 8px,linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat;mask:radial-gradient(circle at 50% 50%,#0000 2.6px,#000 3px) -4px -4px/8px 8px,linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat}
+.pgrid .pc i::after{content:"";position:absolute;inset:11px;border-radius:9px;border:2px solid var(--ink,#2b2626);background:var(--stamp,#e7eefc)}
+.pgrid .pc i .tsv{position:relative;z-index:1;width:44px!important;height:44px!important;transform:none!important}
+.pgrid .pc:hover i{transform:rotate(-3deg) translateY(-4px)!important}
+.pgrid .pc.p1{--stamp:#d6e4ff}.pgrid .pc.p2{--stamp:#e6dbff}.pgrid .pc.p3{--stamp:#ffdcc8}.pgrid .pc.p4{--stamp:#d2f0df}.pgrid .pc.p5{--stamp:#ffd6e1}.pgrid .pc.p6{--stamp:#d3eff1}
+.pgrid .pc span{max-width:calc(100% - 96px)!important}
+:root[data-theme="dark"] .pgrid .pc i::before{background:#f3ead9}
+:root[data-theme="dark"] .pgrid .pc i{filter:drop-shadow(0 3px 0 rgba(0,0,0,.5))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pgrid .pc i::before{background:#f3ead9}}
+@media (max-width:899px){.pgrid .pc i{width:60px!important;height:60px!important;right:10px!important;bottom:10px!important}.pgrid .pc i::after{inset:9px;border-radius:7px}.pgrid .pc i .tsv{width:32px!important;height:32px!important}.pgrid .pc span{max-width:calc(100% - 64px)!important}}
+@media (prefers-reduced-motion:reduce){.pgrid .pc i{transition:none!important}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
 <main id="app"><p class="muted">Đang tải bài học…</p></main>
